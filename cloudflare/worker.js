@@ -45,7 +45,7 @@ async function verifyTurnstile(token, ip, secret) {
   });
   if (!response.ok) return false;
   const result = await response.json();
-  return result.success === true && (!result.hostname || result.hostname === "abhishekrgoud.github.io");
+  return result.success === true && result.hostname === "abhishekrgoud.github.io" && result.action === "contact";
 }
 
 async function validFile(file) {
