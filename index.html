@@ -298,8 +298,22 @@
   const turnstileContainer=document.getElementById("portfolioTurnstile");
   const WORKER_CONTACT_URL="https://abhishek-portfolio-contact.abhigoudtesting.workers.dev/api/contact";
   let turnstileWidgetId=null;
+  const renderContactTurnstile=()=>{
+    if(!contactModal?.classList.contains("open")||!window.turnstile||!turnstileContainer||turnstileWidgetId!==null)return;
+    turnstileWidgetId=window.turnstile.render("#portfolioTurnstile",{
+      sitekey:"0x4AAAAAAGf9veYCXT49GYKl",
+      action:"contact",
+      theme:"dark",
+      size:"flexible",
+      "expired-callback":()=>{const status=document.getElementById("contactFormStatus");if(status)status.textContent="Security verification expired. Please complete the challenge again.";},
+      "error-callback":()=>{const status=document.getElementById("contactFormStatus");if(status)status.textContent="Security verification could not load. Please refresh the page and try again.";}
+    });
+  };
+  // The Turnstile script is deferred. Retry rendering after it has loaded if
+  // the visitor opened the modal before the API became available.
+  window.addEventListener("load",renderContactTurnstile);
   let previousFocus=null;
-  const openContact=()=>{if(!contactModal)return;previousFocus=document.activeElement;contactModal.classList.add("open");contactModal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");if(formStartedAt)formStartedAt.value=String(Date.now());if(turnstileWidgetId===null&&window.turnstile&&turnstileContainer){turnstileWidgetId=window.turnstile.render("#portfolioTurnstile",{sitekey:"0x4AAAAAAGf9veYCXT49GYKl",action:"contact",theme:"dark",size:"flexible"});}setTimeout(()=>document.getElementById("modal-name")?.focus(),100);};
+  const openContact=()=>{if(!contactModal)return;previousFocus=document.activeElement;contactModal.classList.add("open");contactModal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");if(formStartedAt)formStartedAt.value=String(Date.now());renderContactTurnstile();setTimeout(()=>document.getElementById("modal-name")?.focus(),100);};
   const closeContact=()=>{if(!contactModal)return;contactModal.classList.remove("open");contactModal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(previousFocus&&previousFocus.focus)previousFocus.focus();};
   document.querySelectorAll("[data-open-contact]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openContact();}));
   document.querySelectorAll("[data-close-contact]").forEach(el=>el.addEventListener("click",closeContact));
