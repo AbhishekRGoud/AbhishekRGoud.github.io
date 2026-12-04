@@ -15,7 +15,7 @@ Check current limits in provider dashboards. Do not enable paid upgrades or paid
 
 Brevo requires a registered sender. A Gmail address cannot be domain-authenticated because you do not control Gmail's DNS. Brevo may let you register and verify an individual Gmail sender by sending a 6-digit code, but its documentation warns that free-email sender domains cannot be authenticated and may be filtered or rejected by recipient providers.
 
-We will try `abhishek.goud1143@gmail.com` as the sender only after Brevo confirms it as a verified sender. This is a best-effort free setup, not a deliverability guarantee. If Brevo blocks it or Gmail/Outlook reject messages, a domain you control will be required for reliable delivery. Do not spoof another sender's address.
+The verified sender for this setup is `abhigoudtesting@gmail.com`. This is a best-effort free setup, not a deliverability guarantee. If Brevo blocks it or Gmail/Outlook reject messages, a domain you control will be required for reliable delivery. Do not spoof another sender's address.
 
 ## 1. Create Cloudflare resources
 
@@ -39,14 +39,14 @@ We will try `abhishek.goud1143@gmail.com` as the sender only after Brevo confirm
 
 1. Create/sign in to a Brevo account and remain on the Free plan.
 2. Open **Settings → Senders, Domains, IPs → Senders**.
-3. Add sender name `Abhishek Goud` and sender email `abhishek.goud1143@gmail.com`.
+3. Add/use sender name `Abhishek Goud` and sender email `abhigoudtesting@gmail.com`.
 4. Check that inbox for Brevo's 6-digit sender verification code and complete verification.
 5. If Brevo refuses this sender or flags it as unsupported, stop here. Do not substitute a fake sender address.
 6. In Brevo, create a transactional API key.
 7. Add these Worker variables/secrets:
    - Secret `BREVO_API_KEY` = Brevo transactional API key
    - Secret `OWNER_EMAIL` = `abhishek.goud1143@gmail.com`
-   - Variable `FROM_EMAIL` = `abhishek.goud1143@gmail.com`
+   - Variable `FROM_EMAIL` = `abhigoudtesting@gmail.com`
    - Variable `FROM_NAME` = `Abhishek Goud`
 
 Brevo's Free plan currently includes 300 email sends per day and transactional email. Free Gmail sender addresses cannot be domain-authenticated, so delivery can be poor or rejected. Test both notification and acknowledgement to real inboxes (including spam folders) before going live.
