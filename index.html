@@ -76,7 +76,7 @@
 @media(max-width:560px){.resume-panel{padding:21px}.resume-highlights{grid-template-columns:1fr 1fr}.contact-form{grid-template-columns:1fr}.form-field.full,.form-consent,.form-submit{grid-column:1}.contact-layout{gap:15px}}
 
 .nav-cta{display:inline-flex;align-items:center;gap:8px}.nav-cta span{transition:transform .2s}.nav-cta:hover span{transform:translate(3px,-3px)}
-.contact-layout{display:none!important}
+
 .contact-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
 .contact-modal.open{opacity:1;visibility:visible}.modal-backdrop{position:absolute;inset:0;background:rgba(3,7,14,.84);backdrop-filter:blur(12px)}
 .modal-dialog{position:relative;z-index:1;width:min(760px,100%);max-height:92vh;overflow:auto;border:1px solid #7d9aff4a;border-radius:16px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 90% 0%,#718aff26,transparent 40%),linear-gradient(145deg,#121e30,#080e18);box-shadow:0 30px 100px #000b;transform:translateY(18px) scale(.985);transition:transform .3s}
@@ -222,31 +222,7 @@
   <div class="contact-panel reveal">
     <div class="section-kicker">LET’S START A REAL CONVERSATION</div>
     <h2>Have a role or<br>project in <em>mind?</em></h2>
-    <div class="contact-layout">
-      <div class="contact-aside"><p class="contact-promise">Good opportunities start with a clear conversation.</p>
-        <p>Share the role, project, or requirement. I review every genuine enquiry and aim to respond within 24 hours.</p>
-        <p>For hiring teams: attach the job description. For project enquiries: attach a short brief or requirement document.</p>
-        <p class="form-help">Your details are used only to respond to this enquiry. Please do not upload confidential or sensitive documents.</p>
-        <a class="contact" href="https://www.linkedin.com/in/abhishek-goud-636404135" target="_blank" rel="noreferrer">LINKEDIN <span class="accent">↗</span></a>
-      </div>
-      <form class="contact-form" action="https://formsubmit.co/goudabhishekramnath@gmail.com" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value="New portfolio enquiry — Abhishek Goud">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="true">
-        <input type="hidden" name="_autoresponse" value="Thank you for contacting Abhishek Goud. Your enquiry has been received successfully. I will review your message and aim to respond within 24 hours. If you attached a job description or requirement, I will review that as well.">
-        <input type="hidden" name="_next" value="https://abhishekrgoud.github.io/thank-you.html">
-        <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-field"><label for="contact-name">Full name *</label><input id="contact-name" name="name" type="text" placeholder="Your full name" autocomplete="name" minlength="2" maxlength="100" required></div>
-        <div class="form-field"><label for="contact-company">Company name</label><input id="contact-company" name="company" type="text" placeholder="Company / organisation (optional)" autocomplete="organization" maxlength="120"></div>
-        <div class="form-field"><label for="contact-email">Work email *</label><input id="contact-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" maxlength="254" required></div>
-        <div class="form-field"><label for="contact-phone">Phone number *</label><input id="contact-phone" name="phone" type="tel" placeholder="+91 ..." autocomplete="tel" minlength="7" maxlength="24" pattern="[+0-9() .-]{7,24}" required></div>
-        <div class="form-field full"><label for="contact-subject">Subject *</label><input id="contact-subject" name="subject" type="text" placeholder="Job opportunity / Freelance project / Collaboration" minlength="4" maxlength="160" required></div>
-        <div class="form-field full"><label for="contact-message">Message *</label><textarea id="contact-message" name="message" placeholder="Tell me about the role, project, team, expectations, and next steps..." minlength="20" maxlength="5000" required></textarea></div>
-        <div class="form-field full"><label for="contact-file">Job description / requirement file</label><input id="contact-file" name="_attachment" type="file" accept=".pdf,.doc,.docx,.txt" /><span class="form-help">PDF, DOC, DOCX or TXT · Maximum 5 MB. Optional.</span></div>
-        <label class="form-consent"><input type="checkbox" name="consent" value="yes" required><span>I confirm these details are genuine and I agree that Abhishek may use them to respond to this enquiry.</span></label>
-        <div class="form-submit"><button class="btn btn-primary" type="submit">SEND ENQUIRY <span>↗</span></button><span class="form-status">Spam protection enabled · FormSubmit verification may be required on first use</span></div>
-      </form>
-    </div>
+    
   </div>
 </section>
 </main>
