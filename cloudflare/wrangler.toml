@@ -1,0 +1,7 @@
+name = "abhishek-portfolio-contact"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+
+[[r2_buckets]]
+binding = "CONTACT_FILES"
+bucket_name = "abhishek-portfolio-private-files"
