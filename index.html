@@ -87,6 +87,10 @@
 .contact-success{padding:35px 10px 15px;text-align:center}.success-icon{width:62px;height:62px;border:1px solid #a3f56d70;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:#a3f56d;font-size:28px;box-shadow:0 0 35px #a3f56d20}.contact-success h3{font:600 27px var(--display);margin:0 0 10px}.contact-success p{max-width:460px;margin:0 auto 24px;color:var(--muted);font-size:13px;line-height:1.8}body.modal-open{overflow:hidden}
 @media(max-width:560px){.contact-modal{padding:8px}.modal-dialog{max-height:95vh;padding:25px 16px;border-radius:12px}.modal-dialog h2{font-size:39px}.modal-form{grid-template-columns:1fr}.modal-form .form-field.full,.modal-form .form-consent,.modal-form .form-submit{grid-column:1}.modal-form .form-field input{padding:12px}}
 @media(prefers-reduced-motion:reduce){.modal-dialog,.contact-modal{transition:none}}
+
+/* Hard fail-safe: the intro loader must never block the portfolio if JS fails. */
+#preloader{animation:portfolio-loader-failsafe .25s ease 3s forwards!important}
+@keyframes portfolio-loader-failsafe{to{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}
 </style>
 </head>
 <body class="loading">
@@ -263,6 +267,11 @@
 <script>
 (() => {
   const body=document.body;
+  // Fail-safe reveal: remove the intro overlay even if another script feature fails.
+  const revealPortfolio=()=>{body.classList.remove("loading");body.classList.add("ready");const preloader=document.getElementById("preloader");if(preloader){preloader.style.opacity="0";preloader.style.visibility="hidden";preloader.style.pointerEvents="none";}};
+  setTimeout(revealPortfolio,1800);
+  window.addEventListener("pageshow",revealPortfolio,{once:true});
+
   window.addEventListener("load",()=>setTimeout(()=>{body.classList.remove("loading");body.classList.add("ready");},650));
   setTimeout(()=>{body.classList.remove("loading");body.classList.add("ready");},2200);
 
