@@ -74,6 +74,19 @@
 .hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:800px){.resume-panel{grid-template-columns:1fr}.resume-side{border-left:0;border-top:1px solid var(--line);padding:25px 0 0}.contact-layout{grid-template-columns:1fr;gap:20px}}
 @media(max-width:560px){.resume-panel{padding:21px}.resume-highlights{grid-template-columns:1fr 1fr}.contact-form{grid-template-columns:1fr}.form-field.full,.form-consent,.form-submit{grid-column:1}.contact-layout{gap:15px}}
+
+.nav-cta{display:inline-flex;align-items:center;gap:8px}.nav-cta span{transition:transform .2s}.nav-cta:hover span{transform:translate(3px,-3px)}
+.contact-layout{display:none!important}
+.contact-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.contact-modal.open{opacity:1;visibility:visible}.modal-backdrop{position:absolute;inset:0;background:rgba(3,7,14,.84);backdrop-filter:blur(12px)}
+.modal-dialog{position:relative;z-index:1;width:min(760px,100%);max-height:92vh;overflow:auto;border:1px solid #7d9aff4a;border-radius:16px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 90% 0%,#718aff26,transparent 40%),linear-gradient(145deg,#121e30,#080e18);box-shadow:0 30px 100px #000b;transform:translateY(18px) scale(.985);transition:transform .3s}
+.contact-modal.open .modal-dialog{transform:translateY(0) scale(1)}.modal-close{position:absolute;right:18px;top:15px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#ffffff08;color:#eaf2fc;font-size:25px;cursor:pointer}.modal-kicker{font:9px var(--mono);letter-spacing:.16em;color:var(--cyan)}
+.modal-dialog h2{font:600 clamp(36px,5vw,56px)/1 var(--display);letter-spacing:-.06em;margin:17px 0 12px}.modal-dialog h2 em{font-style:normal;color:var(--cyan)}.modal-intro{max-width:560px;color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:24px}
+.modal-form{gap:12px}.modal-form .form-field label{display:flex;align-items:center;gap:7px}.modal-form .form-field label:first-letter{color:var(--cyan)}.modal-form .form-field input,.modal-form .form-field textarea{background:#070e19}.modal-form .form-field textarea{min-height:105px}
+.modal-submit{border:0;cursor:pointer}.modal-submit:disabled{opacity:.55;cursor:wait}.modal-form .form-status{font-size:9px;line-height:1.6;color:#8ea2ba}
+.contact-success{padding:35px 10px 15px;text-align:center}.success-icon{width:62px;height:62px;border:1px solid #a3f56d70;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:#a3f56d;font-size:28px;box-shadow:0 0 35px #a3f56d20}.contact-success h3{font:600 27px var(--display);margin:0 0 10px}.contact-success p{max-width:460px;margin:0 auto 24px;color:var(--muted);font-size:13px;line-height:1.8}body.modal-open{overflow:hidden}
+@media(max-width:560px){.contact-modal{padding:8px}.modal-dialog{max-height:95vh;padding:25px 16px;border-radius:12px}.modal-dialog h2{font-size:39px}.modal-form{grid-template-columns:1fr}.modal-form .form-field.full,.modal-form .form-consent,.modal-form .form-submit{grid-column:1}.modal-form .form-field input{padding:12px}}
+@media(prefers-reduced-motion:reduce){.modal-dialog,.contact-modal{transition:none}}
 </style>
 </head>
 <body class="loading">
@@ -82,7 +95,7 @@
 <header class="site-header shell">
   <a class="brand" href="#top" aria-label="Abhishek Goud home"><span class="brand-mark">AG</span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="nav" id="nav"><a href="#about">ABOUT</a><a href="#expertise">EXPERTISE</a><a href="#work">CASE STUDIES</a><a href="#resume">RESUME</a><a href="#github">GITHUB</a><a class="nav-cta" href="#contact">LET’S CONNECT ↗</a></nav>
+  <nav class="nav" id="nav"><a href="#about">ABOUT</a><a href="#expertise">EXPERTISE</a><a href="#work">CASE STUDIES</a><a href="#resume">RESUME</a><a href="#github">GITHUB</a><a class="nav-cta" href="#contact" data-open-contact>LET’S CONNECT <span>↗</span></a></nav>
 </header>
 <main id="top">
 <section class="hero shell">
@@ -185,7 +198,7 @@
         <div class="resume-highlight"><b>PostgreSQL / MySQL</b><span>DATA & PERFORMANCE</span></div>
         <div class="resume-highlight"><b>Team Leadership</b><span>DELIVERY & COLLABORATION</span></div>
       </div>
-      <div class="resume-actions"><a class="btn btn-primary" href="/resume.html" target="_blank" rel="noreferrer">VIEW / PRINT RESUME ↗</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/abhishek-goud-636404135" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div>
+      <div class="resume-actions"><a class="btn btn-primary" href="/resume.html" target="_blank" rel="noreferrer"><span aria-hidden="true">↓</span> DOWNLOAD RESUME PDF</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/abhishek-goud-636404135" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div>
     </div>
     <div class="resume-side"><h3>Roles I’m aligned with</h3>
       <div class="resume-role"><b>Senior Laravel Developer</b><span>Laravel, PHP, REST APIs, PostgreSQL, Redis, architecture and team delivery</span></div>
@@ -239,6 +252,38 @@
 </main>
 <footer class="footer shell"><div class="footer-inner"><a class="brand" href="#top"><span class="brand-mark">AG</span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a><span>DESIGNED WITH INTENT · BUILT WITH CODE</span><a href="#top">BACK TO TOP ↑</a></div></footer>
 
+<div class="contact-modal" id="contactModal" aria-hidden="true">
+ <div class="modal-backdrop" data-close-contact></div>
+ <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="modal-close" type="button" aria-label="Close contact form" data-close-contact>×</button>
+  <div class="modal-kicker">✳ DIRECT ENQUIRY</div>
+  <h2 id="modalTitle">Let’s make<br><em>something happen.</em></h2>
+  <p class="modal-intro">Share a little about your opportunity. I personally review genuine enquiries and aim to respond within 24 hours.</p>
+  <form class="contact-form modal-form" id="portfolioContactForm" action="https://formsubmit.co/abhishek.goud1143@gmail.com" method="POST" enctype="multipart/form-data" target="contactSubmitFrame">
+   <input type="hidden" name="_subject" value="Portfolio enquiry | Abhishek Goud">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_captcha" value="true">
+   <input type="hidden" name="_replyto" value="">
+   <input type="hidden" name="_autoresponse" value="Thank you for reaching out and for considering Abhishek Goud. Your message has been received successfully. I appreciate you taking the time to share this opportunity. I will personally review the details and aim to get back to you within 24 hours. If your enquiry concerns a role, please feel free to share additional context about the team, responsibilities, and hiring process. If it concerns a project, I would be happy to understand the goals, scope, and expected timeline. Thank you again for connecting. Best regards, Abhishek Goud | Backend Engineer">
+   <input type="hidden" name="_next" value="https://abhishekrgoud.github.io/thank-you.html?submitted=1">
+   <input type="hidden" name="_url" value="https://abhishekrgoud.github.io/">
+   <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+   <div class="form-field"><label for="modal-name">♙ FULL NAME *</label><input id="modal-name" name="name" type="text" placeholder="Your full name" autocomplete="name" minlength="2" maxlength="100" required></div>
+   <div class="form-field"><label for="modal-company">▦ COMPANY NAME</label><input id="modal-company" name="company" type="text" placeholder="Company / organisation" autocomplete="organization" maxlength="120"></div>
+   <div class="form-field"><label for="modal-email">✉ EMAIL ADDRESS *</label><input id="modal-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" maxlength="254" required></div>
+   <div class="form-field"><label for="modal-phone">⌕ PHONE NUMBER *</label><input id="modal-phone" name="phone" type="tel" placeholder="+91 ..." autocomplete="tel" minlength="7" maxlength="24" pattern="[+0-9() .-]{7,24}" required></div>
+   <div class="form-field full"><label for="modal-subject">✧ SUBJECT *</label><input id="modal-subject" name="subject" type="text" placeholder="Job opportunity / Freelance project / Collaboration" minlength="4" maxlength="160" required></div>
+   <div class="form-field full"><label for="modal-message">☷ MESSAGE *</label><textarea id="modal-message" name="message" placeholder="Tell me about the role, project, team, expectations, and next steps..." minlength="20" maxlength="5000" required></textarea></div>
+   <div class="form-field full"><label for="modal-file">↥ JOB DESCRIPTION / REQUIREMENT FILE</label><input id="modal-file" name="attachment" type="file" accept=".pdf,.doc,.docx,.txt"><span class="form-help">PDF, DOC, DOCX or TXT · Maximum 5 MB · Optional</span></div>
+   <label class="form-consent"><input type="checkbox" name="consent" value="I agree" required><span>I confirm these details are genuine and agree that they may be used to respond to my enquiry.</span></label>
+   <div class="form-submit"><button class="btn btn-primary modal-submit" type="submit">➤ SEND ENQUIRY</button><span class="form-status" id="contactFormStatus">Your enquiry is sent to Abhishek’s contact inbox.</span></div>
+  </form>
+  <div class="contact-success" id="contactSuccess" hidden><div class="success-icon">✓</div><h3>Thank you for reaching out.</h3><p>Your enquiry has been submitted. I appreciate your interest and will review your message personally. I aim to get back to you within 24 hours.</p><button class="btn btn-primary" type="button" data-close-contact>DONE</button></div>
+ </section>
+</div>
+<iframe name="contactSubmitFrame" id="contactSubmitFrame" title="Contact form submission" hidden></iframe>
+
+
 <script>
 (() => {
   const body=document.body;
@@ -265,6 +310,27 @@
       }
     });
   }
+
+
+  const contactModal=document.getElementById("contactModal");
+  const contactForm=document.getElementById("portfolioContactForm");
+  const contactFrame=document.getElementById("contactSubmitFrame");
+  const contactSuccess=document.getElementById("contactSuccess");
+  const contactStatus=document.getElementById("contactFormStatus");
+  const submitButton=contactForm?.querySelector('button[type="submit"]');
+  let contactSubmitting=false,previousFocus=null;
+  const openContact=()=>{if(!contactModal)return;previousFocus=document.activeElement;contactModal.classList.add("open");contactModal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");setTimeout(()=>document.getElementById("modal-name")?.focus(),100);};
+  const closeContact=()=>{if(!contactModal)return;contactModal.classList.remove("open");contactModal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(previousFocus&&previousFocus.focus)previousFocus.focus();};
+  document.querySelectorAll("[data-open-contact]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openContact();}));
+  document.querySelectorAll("[data-close-contact]").forEach(el=>el.addEventListener("click",closeContact));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&contactModal?.classList.contains("open"))closeContact();});
+  if(contactForm){contactForm.addEventListener("submit",event=>{
+    const file=document.getElementById("modal-file")?.files?.[0];
+    if(file){const allowed=/\.(pdf|doc|docx|txt)$/i.test(file.name);if(!allowed||file.size>5*1024*1024){event.preventDefault();alert(!allowed?"Please attach a PDF, DOC, DOCX or TXT file.":"Please keep the attachment under 5 MB.");return;}}
+    contactForm.querySelector('[name="_replyto"]').value=document.getElementById("modal-email").value.trim();
+    contactSubmitting=true;if(submitButton){submitButton.disabled=true;submitButton.textContent="SENDING…";}contactStatus.textContent="Submitting your enquiry securely…";
+  });}
+  contactFrame?.addEventListener("load",()=>{if(!contactSubmitting)return;try{const landed=contactFrame.contentWindow.location.href;if(landed.includes("thank-you.html")&&landed.includes("submitted=1")){contactSubmitting=false;contactForm.hidden=true;contactSuccess.hidden=false;contactStatus.textContent="";}}catch(_error){}});
 
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target);}}),{threshold:.12});
   document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
