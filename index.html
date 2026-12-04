@@ -270,24 +270,6 @@
   menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰";});
   nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
 
-  const contactForm=document.querySelector(".contact-form");
-  if(contactForm){
-    contactForm.addEventListener("submit",(event)=>{
-      const upload=document.getElementById("contact-file");
-      const file=upload && upload.files && upload.files[0];
-      if(file){
-        const allowed=/\\.(pdf|doc|docx|txt)$/i.test(file.name);
-        if(!allowed || file.size>5*1024*1024){
-          event.preventDefault();
-          upload.setCustomValidity(!allowed?"Please attach a PDF, DOC, DOCX or TXT file.":"Please keep the attachment under 5 MB.");
-          upload.reportValidity();
-          upload.setCustomValidity("");
-        }
-      }
-    });
-  }
-
-
   const contactModal=document.getElementById("contactModal");
   const contactForm=document.getElementById("portfolioContactForm");
   const contactFrame=document.getElementById("contactSubmitFrame");
