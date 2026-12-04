@@ -1,47 +1,52 @@
 # Abhishek Goud — Backend Engineer
 
-Personal developer portfolio built with Next.js, React, and TypeScript, deployed directly to **GitHub Pages**.
+🌐 **Live portfolio:** https://abhishekrgoud.github.io/
 
-🌐 **Live website:** https://abhishekrgoud.github.io/
+A custom, responsive personal developer portfolio hosted directly on GitHub Pages.
 
-## About
+## What the website includes
 
-I am a backend-focused engineer working with Laravel, PHP, Node.js, Python, relational databases, and API-driven systems. This portfolio presents my engineering approach, technical toolkit, professional problem space, and selected public GitHub repositories.
-
-## Features
-
-- Responsive, editorial-style portfolio design
-- Backend engineering introduction and technology toolkit
+- Editorial dark theme with a distinctive lime accent
+- Backend engineering introduction and technical toolkit
 - Engineering principles and professional experience context
-- Live public repository shelf powered by the GitHub REST API
-- Clear fork labelling to avoid implying upstream code is original work
-- Static export with automated GitHub Pages deployment
+- Live public repository shelf loaded from the GitHub REST API
+- Clear labelling for forked repositories
+- Responsive layout for desktop, tablet, and mobile
+- No external hosting provider or build server required
 
-## Stack
+## Technology
 
-Next.js · React · TypeScript · CSS · GitHub REST API · GitHub Actions
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- GitHub REST API
+- GitHub Pages
 
-## Run locally
+## How GitHub integration works
 
-```bash
-npm install
-npm run dev
-```
+The portfolio requests public repository metadata from:
 
-Open http://localhost:3000.
+`https://api.github.com/users/AbhishekRGoud/repos`
+
+It displays the latest six non-archived repositories. No personal access token is embedded in the website. GitHub's unauthenticated API rate limits apply.
 
 ## Deployment
 
-Every push to `main` runs the GitHub Actions workflow in `.github/workflows/deploy.yml`, builds the static site, and deploys it to GitHub Pages.
+This repository uses GitHub Pages directly from the `main` branch and repository root.
 
-The repository is named `AbhishekRGoud.github.io`, so the website is served from the domain root:
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select branch `main` and folder `/(root)`.
+4. Save. GitHub Pages automatically publishes changes to `index.html`.
+
+The account-level repository name `AbhishekRGoud.github.io` means the website is served from:
 
 https://abhishekrgoud.github.io/
 
-## Contact details
+## Update the portfolio
 
-LinkedIn and public email links are optional. Add them through GitHub repository Actions variables or update the corresponding optional constants in the source before publishing.
+Edit `index.html` and commit the changes to `main`. GitHub Pages will automatically rebuild and publish the site.
 
 ## Privacy
 
-Company Gitea repositories, client code, credentials, private project history, and confidential implementation details are not included. Only publish project details you are authorized to disclose.
+Company Gitea repositories, private source code, credentials, customer data, and confidential implementation details are not included. Only publish project details you are authorized to disclose.
