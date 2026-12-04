@@ -156,7 +156,7 @@ async function handleContact(request, env) {
 
   try {
     await sendEmail(env, {
-      from: env.FROM_EMAIL,
+      sender: { name: env.FROM_NAME || "Abhishek Goud", email: env.FROM_EMAIL },
       to: [{ email, name }],
       subject: "Thank you for contacting Abhishek Goud",
       htmlContent: `<p>Hello ${escapeHtml(name)},</p><p>Thank you for reaching out and for considering Abhishek Goud. Your enquiry has been received successfully.</p><p>I will personally review the details and aim to respond within 24 hours.</p><p>Thank you again for connecting.</p><p>Best regards,<br>Abhishek Goud<br>Backend Engineer</p>`,
