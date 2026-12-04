@@ -1,5 +1,5 @@
 const ALLOWED_ORIGIN = "https://abhishekrgoud.github.io";
-const MAX_FILE_BYTES = 9 * 1024 * 1024;
+const MAX_FILE_BYTES = 4 * 1024 * 1024 - 1;
 const ALLOWED_EXTENSIONS = new Set(["pdf", "doc", "docx", "txt"]);
 
 function json(data, status = 200, origin = ALLOWED_ORIGIN) {
@@ -9,7 +9,7 @@ function json(data, status = 200, origin = ALLOWED_ORIGIN) {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
       "Access-Control-Allow-Origin": origin,
-      "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Vary": "Origin",
     },
@@ -26,18 +26,14 @@ function clean(value, max) {
   return String(value ?? "").trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, max);
 }
 
-function randomToken() {
-  const bytes = crypto.getRandomValues(new Uint8Array(32));
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+function toBase64(bytes) {
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return btoa(binary);
 }
-
-function safeEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-  let result = 0;
-  for (let i = 0; i < a.length; i++) result |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return result === 0;
-}
-
 async function verifyTurnstile(token, ip, secret) {
   if (!token) return false;
   const body = new URLSearchParams({ secret, response: token });
@@ -83,7 +79,7 @@ async function sendEmail(env, payload) {
 
 async function handleContact(request, env) {
   const declaredLength = Number(request.headers.get("content-length") || 0);
-  if (declaredLength > 10 * 1024 * 1024) return json({ ok: false, message: "The submitted form is too large." }, 413);
+  if (declaredLength > 5 * 1024 * 1024) return json({ ok: false, message: "The submitted form is too large." }, 413);
 
   const form = await request.formData();
   if (clean(form.get("_honey"), 200)) return json({ ok: true, message: "Thank you. Your enquiry has been received." });
@@ -110,32 +106,17 @@ async function handleContact(request, env) {
   if (!verified) return json({ ok: false, message: "Bot verification failed. Please try again." }, 403);
 
   const attachment = form.get("attachment");
+  let attachmentPayload = null;
   let attachmentInfo = null;
   if (attachment instanceof File && attachment.size > 0) {
     if (!(await validFile(attachment))) {
-      return json({ ok: false, message: "Attach a valid PDF, DOC, DOCX or TXT file up to 9 MB." }, 422);
+      return json({ ok: false, message: "Attach a valid PDF, DOC, DOCX or TXT file smaller than 4 MB." }, 422);
     }
-    const token = randomToken();
-    const extension = attachment.name.split(".").pop().toLowerCase();
-    const key = `enquiries/${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${extension}`;
-    await env.CONTACT_FILES.put(key, attachment.stream(), {
-      httpMetadata: { contentType: "application/octet-stream" },
-      customMetadata: {
-        downloadToken: token,
-        originalName: attachment.name.replace(/[\\/\r\n]/g, "_").slice(0, 180),
-      },
-    });
-    attachmentInfo = {
-      key,
-      token,
-      name: attachment.name.replace(/[\\/\r\n]/g, "_").slice(0, 180),
-      size: attachment.size,
-    };
+    const safeName = attachment.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120) || "enquiry-attachment";
+    const bytes = new Uint8Array(await attachment.arrayBuffer());
+    attachmentPayload = { name: safeName, content: toBase64(bytes) };
+    attachmentInfo = { name: safeName, size: attachment.size };
   }
-
-  const downloadUrl = attachmentInfo
-    ? `https://${new URL(request.url).host}/download?key=${encodeURIComponent(attachmentInfo.key)}&token=${attachmentInfo.token}`
-    : null;
   const details = [
     ["Name", name], ["Company", company || "Not provided"], ["Email", email],
     ["Phone", phone], ["Subject", subject], ["Message", message],
@@ -147,10 +128,10 @@ async function handleContact(request, env) {
       to: [{ email: env.OWNER_EMAIL, name: "Abhishek Goud" }],
       replyTo: { email, name },
       subject: `Portfolio enquiry: ${subject}`,
-      htmlContent: `<h2>New portfolio enquiry</h2>${details}${attachmentInfo ? `<p><strong>Attachment:</strong> ${escapeHtml(attachmentInfo.name)} (${Math.ceil(attachmentInfo.size / 1024)} KB)<br><a href="${downloadUrl}">Download securely (private link)</a></p><p>This private link contains an access token. Do not forward it publicly.</p>` : "<p>No attachment provided.</p>"}`,
+      htmlContent: `<h2>New portfolio enquiry</h2>${details}${attachmentInfo ? `<p><strong>Attachment:</strong> ${escapeHtml(attachmentInfo.name)} (${Math.ceil(attachmentInfo.size / 1024)} KB) is attached to this email.</p>` : "<p>No attachment provided.</p>"}`,
+      ...(attachmentPayload ? { attachment: [attachmentPayload] } : {}),
     });
   } catch (error) {
-    if (attachmentInfo) await env.CONTACT_FILES.delete(attachmentInfo.key);
     return json({ ok: false, message: "We couldn't deliver your enquiry right now. Please try again in a few minutes." }, 502);
   }
 
@@ -168,27 +149,6 @@ async function handleContact(request, env) {
   return json({ ok: true, message: "Your enquiry has been received. A confirmation email will be sent if the address can receive mail." });
 }
 
-async function handleDownload(request, env) {
-  const url = new URL(request.url);
-  const key = url.searchParams.get("key") || "";
-  const token = url.searchParams.get("token") || "";
-  if (!key.startsWith("enquiries/") || key.includes("..") || !/^[a-f0-9]{64}$/.test(token)) {
-    return new Response("Not found", { status: 404 });
-  }
-  const object = await env.CONTACT_FILES.get(key);
-  if (!object || !safeEqual(object.customMetadata?.downloadToken || "", token)) {
-    return new Response("Not found", { status: 404 });
-  }
-  const filename = (object.customMetadata?.originalName || "attachment").replace(/["\r\n]/g, "_");
-  return new Response(object.body, {
-    headers: {
-      "Content-Type": "application/octet-stream",
-      "Content-Disposition": `attachment; filename="${filename}"`,
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-    },
-  });
-}
 
 export default {
   async fetch(request, env) {
@@ -197,14 +157,13 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: {
         "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-        "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type",
         "Access-Control-Max-Age": "86400",
         "Vary": "Origin",
       }});
     }
     const url = new URL(request.url);
-    if (request.method === "GET" && url.pathname === "/download") return handleDownload(request, env);
     if (request.method === "POST" && url.pathname === "/api/contact") {
       try { return await handleContact(request, env); }
       catch (error) {
