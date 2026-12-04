@@ -265,7 +265,7 @@
    <div class="form-field"><label for="modal-phone">⌕ PHONE NUMBER *</label><input id="modal-phone" name="phone" type="tel" placeholder="+91 ..." autocomplete="tel" minlength="7" maxlength="24" pattern="[+0-9() .-]{7,24}" required></div>
    <div class="form-field full"><label for="modal-subject">✧ SUBJECT *</label><input id="modal-subject" name="subject" type="text" placeholder="Job opportunity / Freelance project / Collaboration" minlength="4" maxlength="160" required></div>
    <div class="form-field full"><label for="modal-message">☷ MESSAGE *</label><textarea id="modal-message" name="message" placeholder="Tell me about the role, project, team, expectations, and next steps..." minlength="20" maxlength="5000" required></textarea></div>
-   <div class="form-field full"><label for="modal-file">↥ JOB DESCRIPTION / REQUIREMENT FILE</label><input id="modal-file" name="attachment" type="file" accept=".pdf,.doc,.docx,.txt"><span class="form-help">PDF, DOC, DOCX or TXT · Maximum 5 MB · Optional</span></div>
+   <div class="form-field full"><label for="modal-file">↥ JOB DESCRIPTION / REQUIREMENT FILE</label><input id="modal-file" name="attachment" type="file" accept=".pdf,.doc,.docx,.txt"><span class="form-help">PDF, DOC, DOCX or TXT · Maximum 9 MB · Optional</span></div>
    <label class="form-consent"><input type="checkbox" name="consent" value="I agree" required><span>I confirm these details are genuine and agree that they may be used to respond to my enquiry.</span></label>
    <div class="form-submit"><button class="btn btn-primary modal-submit" type="submit">➤ SEND ENQUIRY</button><span class="form-status" id="contactFormStatus">You’ll receive a confirmation email at the address you entered. Please check your spam folder too.</span></div>
   </form>
@@ -302,7 +302,7 @@
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&contactModal?.classList.contains("open"))closeContact();});
   if(contactForm){contactForm.addEventListener("submit",event=>{
     const file=document.getElementById("modal-file")?.files?.[0];
-    if(file){const allowed=/\.(pdf|doc|docx|txt)$/i.test(file.name);if(!allowed||file.size>5*1024*1024){event.preventDefault();alert(!allowed?"Please attach a PDF, DOC, DOCX or TXT file.":"Please keep the attachment under 5 MB.");return;}}
+    if(file){const allowed=/\.(pdf|doc|docx|txt)$/i.test(file.name);if(!allowed||file.size>9*1024*1024){event.preventDefault();alert(!allowed?"Please attach a PDF, DOC, DOCX or TXT file.":"Please keep the attachment under 9 MB.");return;}}
     if(submitButton){submitButton.disabled=true;submitButton.textContent="SENDING…";}
     const status=document.getElementById("contactFormStatus");if(status)status.textContent="Sending your enquiry… you’ll return to this portfolio after submission.";
   });}
