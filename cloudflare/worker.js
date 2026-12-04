@@ -68,16 +68,16 @@ async function validFile(file) {
 }
 
 async function sendEmail(env, payload) {
-  const response = await fetch("https://api.resend.com/emails", {
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "api-key": env.BREVO_API_KEY,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
   });
   const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.message || `Resend returned HTTP ${response.status}`);
+  if (!response.ok) throw new Error(result.message || result.code || `Brevo returned HTTP ${response.status}`);
   return result;
 }
 
@@ -143,11 +143,11 @@ async function handleContact(request, env) {
 
   try {
     await sendEmail(env, {
-      from: env.FROM_EMAIL,
-      to: [env.OWNER_EMAIL],
-      reply_to: email,
+      sender: { name: env.FROM_NAME || "Abhishek Goud", email: env.FROM_EMAIL },
+      to: [{ email: env.OWNER_EMAIL, name: "Abhishek Goud" }],
+      replyTo: { email, name },
       subject: `Portfolio enquiry: ${subject}`,
-      html: `<h2>New portfolio enquiry</h2>${details}${attachmentInfo ? `<p><strong>Attachment:</strong> ${escapeHtml(attachmentInfo.name)} (${Math.ceil(attachmentInfo.size / 1024)} KB)<br><a href="${downloadUrl}">Download securely (private link)</a></p><p>This private link contains an access token. Do not forward it publicly.</p>` : "<p>No attachment provided.</p>"}`,
+      htmlContent: `<h2>New portfolio enquiry</h2>${details}${attachmentInfo ? `<p><strong>Attachment:</strong> ${escapeHtml(attachmentInfo.name)} (${Math.ceil(attachmentInfo.size / 1024)} KB)<br><a href="${downloadUrl}">Download securely (private link)</a></p><p>This private link contains an access token. Do not forward it publicly.</p>` : "<p>No attachment provided.</p>"}`,
     });
   } catch (error) {
     if (attachmentInfo) await env.CONTACT_FILES.delete(attachmentInfo.key);
@@ -157,9 +157,9 @@ async function handleContact(request, env) {
   try {
     await sendEmail(env, {
       from: env.FROM_EMAIL,
-      to: [email],
+      to: [{ email, name }],
       subject: "Thank you for contacting Abhishek Goud",
-      html: `<p>Hello ${escapeHtml(name)},</p><p>Thank you for reaching out and for considering Abhishek Goud. Your enquiry has been received successfully.</p><p>I will personally review the details and aim to respond within 24 hours.</p><p>Thank you again for connecting.</p><p>Best regards,<br>Abhishek Goud<br>Backend Engineer</p>`,
+      htmlContent: `<p>Hello ${escapeHtml(name)},</p><p>Thank you for reaching out and for considering Abhishek Goud. Your enquiry has been received successfully.</p><p>I will personally review the details and aim to respond within 24 hours.</p><p>Thank you again for connecting.</p><p>Best regards,<br>Abhishek Goud<br>Backend Engineer</p>`,
     });
   } catch (error) {
     console.error("Acknowledgement email failed:", error.message);
