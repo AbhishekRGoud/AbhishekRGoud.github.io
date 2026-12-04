@@ -91,6 +91,13 @@
 /* Hard fail-safe: the intro loader must never block the portfolio if JS fails. */
 #preloader{animation:portfolio-loader-failsafe .25s ease 3s forwards!important}
 @keyframes portfolio-loader-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+.contact-cta-row{display:flex;align-items:center;gap:18px;justify-content:flex-start;margin-top:28px;position:relative;z-index:2}
+.contact-cta-button{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 23px;border:0;cursor:pointer;font:700 10px var(--mono);letter-spacing:.09em;box-shadow:0 10px 30px #66e8f922;transition:transform .2s,box-shadow .2s}
+.contact-cta-button:hover{transform:translateY(-3px);box-shadow:0 15px 38px #66e8f944}
+.contact-cta-arrow{transition:transform .2s}.contact-cta-button:hover .contact-cta-arrow{transform:translate(3px,-3px)}
+.contact-cta-note{font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+@media(max-width:560px){.contact-cta-row{align-items:flex-start;flex-direction:column;gap:12px;margin-top:22px}.contact-cta-button{min-height:48px}}
 </style>
 </head>
 <body class="loading">
@@ -226,6 +233,12 @@
   <div class="contact-panel reveal">
     <div class="section-kicker">LET’S START A REAL CONVERSATION</div>
     <h2>Have a role or<br>project in <em>mind?</em></h2>
+    <div class="contact-cta-row">
+      <button class="btn btn-primary contact-cta-button" type="button" data-open-contact>
+        <span aria-hidden="true">✉</span> LET’S CONNECT <span class="contact-cta-arrow" aria-hidden="true">↗</span>
+      </button>
+      <span class="contact-cta-note">Hiring · Freelance · Collaboration</span>
+    </div>
     
   </div>
 </section>
