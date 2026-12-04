@@ -239,11 +239,10 @@
   <div class="modal-kicker">✳ DIRECT ENQUIRY</div>
   <h2 id="modalTitle">Let’s make<br><em>something happen.</em></h2>
   <p class="modal-intro">Share a little about your opportunity. I personally review genuine enquiries and aim to respond within 24 hours.</p>
-  <form class="contact-form modal-form" id="portfolioContactForm" action="https://formsubmit.co/abhishek.goud1143@gmail.com" method="POST" enctype="multipart/form-data" target="contactSubmitFrame">
+  <form class="contact-form modal-form" id="portfolioContactForm" action="https://formsubmit.co/abhishek.goud1143@gmail.com" method="POST" enctype="multipart/form-data">
    <input type="hidden" name="_subject" value="Portfolio enquiry | Abhishek Goud">
    <input type="hidden" name="_template" value="table">
    <input type="hidden" name="_captcha" value="true">
-   <input type="hidden" name="_replyto" value="">
    <input type="hidden" name="_autoresponse" value="Thank you for reaching out and for considering Abhishek Goud. Your message has been received successfully. I appreciate you taking the time to share this opportunity. I will personally review the details and aim to get back to you within 24 hours. If your enquiry concerns a role, please feel free to share additional context about the team, responsibilities, and hiring process. If it concerns a project, I would be happy to understand the goals, scope, and expected timeline. Thank you again for connecting. Best regards, Abhishek Goud | Backend Engineer">
    <input type="hidden" name="_next" value="https://abhishekrgoud.github.io/thank-you.html?submitted=1">
    <input type="hidden" name="_url" value="https://abhishekrgoud.github.io/">
@@ -256,12 +255,12 @@
    <div class="form-field full"><label for="modal-message">☷ MESSAGE *</label><textarea id="modal-message" name="message" placeholder="Tell me about the role, project, team, expectations, and next steps..." minlength="20" maxlength="5000" required></textarea></div>
    <div class="form-field full"><label for="modal-file">↥ JOB DESCRIPTION / REQUIREMENT FILE</label><input id="modal-file" name="attachment" type="file" accept=".pdf,.doc,.docx,.txt"><span class="form-help">PDF, DOC, DOCX or TXT · Maximum 5 MB · Optional</span></div>
    <label class="form-consent"><input type="checkbox" name="consent" value="I agree" required><span>I confirm these details are genuine and agree that they may be used to respond to my enquiry.</span></label>
-   <div class="form-submit"><button class="btn btn-primary modal-submit" type="submit">➤ SEND ENQUIRY</button><span class="form-status" id="contactFormStatus">Your enquiry is sent to Abhishek’s contact inbox.</span></div>
+   <div class="form-submit"><button class="btn btn-primary modal-submit" type="submit">➤ SEND ENQUIRY</button><span class="form-status" id="contactFormStatus">You’ll be redirected to a confirmation page after submission.</span></div>
   </form>
   <div class="contact-success" id="contactSuccess" hidden><div class="success-icon">✓</div><h3>Thank you for reaching out.</h3><p>Your enquiry has been submitted. I appreciate your interest and will review your message personally. I aim to get back to you within 24 hours.</p><button class="btn btn-primary" type="button" data-close-contact>DONE</button></div>
  </section>
 </div>
-<iframe name="contactSubmitFrame" id="contactSubmitFrame" title="Contact form submission" hidden></iframe>
+
 
 
 <script>
@@ -281,11 +280,9 @@
 
   const contactModal=document.getElementById("contactModal");
   const contactForm=document.getElementById("portfolioContactForm");
-  const contactFrame=document.getElementById("contactSubmitFrame");
   const contactSuccess=document.getElementById("contactSuccess");
-  const contactStatus=document.getElementById("contactFormStatus");
   const submitButton=contactForm?.querySelector('button[type="submit"]');
-  let contactSubmitting=false,previousFocus=null;
+  let previousFocus=null;
   const openContact=()=>{if(!contactModal)return;previousFocus=document.activeElement;contactModal.classList.add("open");contactModal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");setTimeout(()=>document.getElementById("modal-name")?.focus(),100);};
   const closeContact=()=>{if(!contactModal)return;contactModal.classList.remove("open");contactModal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(previousFocus&&previousFocus.focus)previousFocus.focus();};
   document.querySelectorAll("[data-open-contact]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openContact();}));
@@ -294,10 +291,9 @@
   if(contactForm){contactForm.addEventListener("submit",event=>{
     const file=document.getElementById("modal-file")?.files?.[0];
     if(file){const allowed=/\.(pdf|doc|docx|txt)$/i.test(file.name);if(!allowed||file.size>5*1024*1024){event.preventDefault();alert(!allowed?"Please attach a PDF, DOC, DOCX or TXT file.":"Please keep the attachment under 5 MB.");return;}}
-    contactForm.querySelector('[name="_replyto"]').value=document.getElementById("modal-email").value.trim();
-    contactSubmitting=true;if(submitButton){submitButton.disabled=true;submitButton.textContent="SENDING…";}contactStatus.textContent="Submitting your enquiry securely…";
+    if(submitButton){submitButton.disabled=true;submitButton.textContent="REDIRECTING…";}
   });}
-  contactFrame?.addEventListener("load",()=>{if(!contactSubmitting)return;try{const landed=contactFrame.contentWindow.location.href;if(landed.includes("thank-you.html")&&landed.includes("submitted=1")){contactSubmitting=false;contactForm.hidden=true;contactSuccess.hidden=false;contactStatus.textContent="";}}catch(_error){}});
+
 
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target);}}),{threshold:.12});
   document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
