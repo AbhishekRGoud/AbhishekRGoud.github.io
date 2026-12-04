@@ -1,55 +1,60 @@
-# Portfolio contact backend — Cloudflare + Brevo free-tier setup
+# Portfolio contact backend — Cloudflare Worker + Brevo (no R2)
 
-This Worker replaces FormSubmit only after the Cloudflare resources and Brevo sender are configured and tested. The existing live form remains untouched until frontend cutover.
+The contact form sends enquiries through a Cloudflare Worker and Brevo transactional email. Attachments are sent directly to Brevo as base64 email attachments. No R2 bucket or separate file storage is used.
 
-## Free-tier services
+The existing live FormSubmit form must remain unchanged until the Worker and Brevo delivery are tested and the frontend is deliberately switched.
 
-- Cloudflare Workers Free: 100,000 requests/day.
-- Cloudflare R2 Standard free allowance: 10 GB-month storage, 1 million Class A and 10 million Class B operations/month; internet egress is free.
-- Cloudflare Turnstile: free bot protection.
-- Brevo Free: 300 email sends/day, including transactional emails.
+## Components
 
-Check current limits in provider dashboards. Do not enable paid upgrades or paid overages.
+- Cloudflare Workers Free for the API endpoint.
+- Cloudflare Turnstile for bot protection.
+- Brevo Free for transactional email (check your current account quota in the Brevo dashboard).
+- Cloudflare R2 is not required. Do not create an R2 bucket or add an R2 binding.
 
-## Important sender limitation (no custom domain)
+## Attachment constraints
 
-Brevo requires a registered sender. A Gmail address cannot be domain-authenticated because you do not control Gmail's DNS. Brevo may let you register and verify an individual Gmail sender by sending a 6-digit code, but its documentation warns that free-email sender domains cannot be authenticated and may be filtered or rejected by recipient providers.
+- Accepted extensions: PDF, DOC, DOCX, TXT.
+- Maximum attachment size: less than 4 MB.
+- The Worker validates the file and attaches it to the owner notification email using Brevo's base64 attachment API.
+- The visitor acknowledgement email does not include the uploaded file.
+- Brevo's API documentation specifies a 20 MB total transactional email limit. Its help article also advises keeping transactional attachments below 4 MB. This implementation uses the stricter limit to reduce delivery failures.
+- References: https://developers.brevo.com/reference/send-transac-email and https://help.brevo.com/hc/en-us/articles/4402811730962-Add-an-attachment-to-a-transactional-email
+- Files are held in request memory only while the email is prepared and sent; this Worker does not persist uploaded files.
 
-The verified sender for this setup is `abhigoudtesting@gmail.com`. This is a best-effort free setup, not a deliverability guarantee. If Brevo blocks it or Gmail/Outlook reject messages, a domain you control will be required for reliable delivery. Do not spoof another sender's address.
+## Sender setup (no custom domain)
 
-## 1. Create Cloudflare resources
+The verified sender for this setup is `abhigoudtesting@gmail.com`. Gmail sender domains cannot be authenticated by you through DNS because you do not control Gmail's DNS. Individual sender verification does not guarantee inbox placement; messages may be filtered or rejected. Test delivery to Gmail and Outlook, including spam folders.
+
+## 1. Create the Cloudflare Worker
 
 1. Sign in to Cloudflare.
 2. Open **Workers & Pages** and create a Worker named `abhishek-portfolio-contact`.
-3. Open **Storage & databases → R2** and create a Standard bucket named `abhishek-portfolio-private-files`.
-4. Keep the bucket private. Do not enable public development URLs.
-5. Add an R2 binding to the Worker:
-   - Variable name: `CONTACT_FILES`
-   - Bucket: `abhishek-portfolio-private-files`
-6. Deploy `worker.js` as the Worker entry point (or use Wrangler from this folder).
+3. Open the Worker code editor and replace the starter code with `cloudflare/worker.js` from this repository.
+4. Save and deploy.
+5. Do not configure an R2 binding. This Worker does not use R2.
+
+The Wrangler configuration uses `worker.js` and has no storage binding.
 
 ## 2. Configure Turnstile
 
 1. In Cloudflare, open **Turnstile** and create a Managed widget for hostname `abhishekrgoud.github.io`.
-2. Copy its **site key** (public) and **secret key** (private).
+2. Copy the **site key** (public) and **secret key** (private).
 3. Add Worker secret `TURNSTILE_SECRET_KEY` with the secret key.
-4. Keep the site key for the later frontend integration. Never put the secret key in HTML/JavaScript.
+4. Keep the site key for frontend integration. Never put the secret key in HTML/JavaScript.
 
 ## 3. Configure Brevo
 
-1. Create/sign in to a Brevo account and remain on the Free plan.
-2. Open **Settings → Senders, Domains, IPs → Senders**.
-3. Add/use sender name `Abhishek Goud` and sender email `abhigoudtesting@gmail.com`.
-4. Check that inbox for Brevo's 6-digit sender verification code and complete verification.
-5. If Brevo refuses this sender or flags it as unsupported, stop here. Do not substitute a fake sender address.
-6. In Brevo, create a transactional API key.
-7. Add these Worker variables/secrets:
+1. Sign in to Brevo and remain on the Free plan.
+2. Confirm sender `abhigoudtesting@gmail.com` is verified.
+3. Create a transactional API key in Brevo.
+4. Add these Worker secrets in **Settings → Variables and Secrets**:
    - Secret `BREVO_API_KEY` = Brevo transactional API key
    - Secret `OWNER_EMAIL` = `abhishek.goud1143@gmail.com`
-   - Variable `FROM_EMAIL` = `abhigoudtesting@gmail.com`
-   - Variable `FROM_NAME` = `Abhishek Goud`
+5. Add these Worker variables:
+   - `FROM_EMAIL` = `abhigoudtesting@gmail.com`
+   - `FROM_NAME` = `Abhishek Goud`
 
-Brevo's Free plan currently includes 300 email sends per day and transactional email. Free Gmail sender addresses cannot be domain-authenticated, so delivery can be poor or rejected. Test both notification and acknowledgement to real inboxes (including spam folders) before going live.
+Do not share API keys in chat, commit them to GitHub, or place them in frontend JavaScript.
 
 ## 4. Deploy
 
@@ -63,29 +68,31 @@ npx wrangler secret put BREVO_API_KEY
 npx wrangler secret put OWNER_EMAIL
 ```
 
-Set `FROM_EMAIL` and `FROM_NAME` as Worker variables in the Cloudflare dashboard. Confirm the R2 binding is attached.
+Set `FROM_EMAIL` and `FROM_NAME` as Worker variables in the Cloudflare dashboard. No R2 setup is needed.
 
-The resulting endpoint is:
+The endpoint will be:
 `https://abhishek-portfolio-contact.<YOUR-CLOUDFLARE-SUBDOMAIN>.workers.dev/api/contact`
 
-## 5. Frontend cutover — only after tests pass
+## 5. Test before frontend cutover
 
-Do not switch the live form until:
-- Worker responds to OPTIONS and POST.
-- R2 binding is connected and private.
-- Turnstile site and secret keys work.
-- Brevo shows the sender as verified and the API key works.
+Do not switch the live portfolio form until all checks pass:
+
+- Worker responds correctly to OPTIONS and POST.
+- Turnstile site and secret keys work for hostname `abhishekrgoud.github.io`.
+- Brevo accepts the API key.
 - Owner notification arrives at `abhishek.goud1143@gmail.com`.
 - Visitor acknowledgement arrives at a separate test mailbox.
-- Attachment upload and token-protected download are tested.
+- A small PDF and DOCX attachment arrive as email attachments and open correctly.
+- A file at or above 4 MB is rejected with a clear validation message.
+- Unsupported extensions and invalid file signatures are rejected.
+- Brevo transactional logs show successful processing; check recipient spam folders too.
 
-Then replace the FormSubmit action with a JavaScript `fetch()` to the Worker endpoint, add Turnstile using the public site key, and show success inline. Keep the current field names and 9 MB frontend limit. Remove old FormSubmit hidden fields and redirect only during this tested cutover.
+After testing, update the frontend to POST FormData to the Worker endpoint, add Turnstile using the public site key, and show success inline. Keep existing form field names and consent/honeypot protections. Change the frontend file limit to less than 4 MB. Remove old FormSubmit hidden fields only during this tested cutover.
 
-## Security and retention
+## Security notes
 
-- R2 bucket stays private; files are downloaded only through a random 256-bit token.
-- Notification email includes a private tokenized download URL; treat it as confidential.
-- Worker checks required fields, consent, honeypot, submission timing, Turnstile, file extension, size and basic file signature.
-- A syntactically valid email address does not prove mailbox ownership. Sending an acknowledgement is not equivalent to email verification.
-- Configure an R2 lifecycle rule to delete objects under `enquiries/` after 30 days (or a retention period you choose).
+- Files are not stored in R2 or another persistent storage service by this Worker.
+- The Worker validates required fields, consent, honeypot, submission timing, Turnstile, extension, size, and basic file signature.
+- Basic signature checks are not malware scanning. Do not claim uploaded documents are virus-free.
+- A syntactically valid email address does not prove mailbox ownership. An acknowledgement is not email verification.
 - Never commit API keys or Turnstile secrets to GitHub.
