@@ -1,3 +1,8 @@
 name = "abhishek-portfolio-contact"
 main = "worker.js"
 compatibility_date = "2026-12-04"
+
+[vars]
+FROM_EMAIL = "abhishek.goud1143@gmail.com"
+FROM_NAME = "Abhishek Goud"
+OWNER_EMAIL = "abhishek.goud1143@gmail.com"
