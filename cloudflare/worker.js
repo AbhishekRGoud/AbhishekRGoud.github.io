@@ -132,7 +132,12 @@ async function handleContact(request, env) {
       ...(attachmentPayload ? { attachment: [attachmentPayload] } : {}),
     });
   } catch (error) {
-    return json({ ok: false, message: "We couldn't deliver your enquiry right now. Please try again in a few minutes." }, 502);
+    console.error("OWNER_EMAIL_DELIVERY_FAILED:", error.message);
+
+    return json({
+      ok: false,
+      message: "We couldn't deliver your enquiry right now. Please try again in a few minutes."
+    }, 502);
   }
 
   try {
