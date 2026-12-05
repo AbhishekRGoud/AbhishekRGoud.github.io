@@ -34,6 +34,7 @@ function toBase64(bytes) {
   }
   return btoa(binary);
 }
+
 async function verifyTurnstile(token, ip, secret) {
   if (!token) return false;
   const body = new URLSearchParams({ secret, response: token });
@@ -75,6 +76,77 @@ async function sendEmail(env, payload) {
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.message || result.code || `Brevo returned HTTP ${response.status}`);
   return result;
+}
+
+function buildAcknowledgementHtml(name) {
+  const safeName = escapeHtml(name);
+  return `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background-color:#f3f6fb;font-family:Arial,Helvetica,sans-serif;color:#17243b;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f3f6fb;padding:28px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background-color:#ffffff;border-radius:14px;overflow:hidden;">
+        <tr><td style="background-color:#101d38;padding:25px 30px;">
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+            <tr>
+              <td valign="middle" style="padding-right:13px;">
+                <div style="width:48px;height:48px;line-height:48px;text-align:center;border-radius:12px;background-color:#1678d3;color:#ffffff;font-size:20px;font-weight:bold;">AG</div>
+              </td>
+              <td valign="middle">
+                <div style="font-size:24px;line-height:1.25;font-weight:bold;color:#ffffff;">Abhishek Goud</div>
+                <div style="margin-top:6px;color:#c5d5ec;font-size:11px;letter-spacing:2px;">BACKEND DEVELOPER</div>
+                <div style="margin-top:7px;color:#e0eafa;font-size:13px;">Laravel &nbsp;•&nbsp; PHP &nbsp;•&nbsp; System Design</div>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <tr><td style="padding:34px 30px 18px;">
+          <p style="margin:0 0 20px;font-size:16px;line-height:1.6;">Hello ${safeName},</p>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#effaf4;border:1px solid #c9eed8;border-radius:10px;">
+            <tr><td style="padding:19px 20px;">
+              <div style="font-size:20px;line-height:1.4;font-weight:bold;color:#176b43;">&#10003; Enquiry received successfully</div>
+              <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:#365b49;">Thank you for reaching out. Your message has been received.</p>
+            </td></tr>
+          </table>
+
+          <p style="margin:24px 0 12px;font-size:15px;line-height:1.85;color:#46536a;">
+            I truly appreciate your interest in connecting with me. I'll personally review the details you've shared and aim to respond within <strong style="color:#1769c2;">24 hours.</strong>
+          </p>
+          <p style="margin:0;font-size:15px;line-height:1.85;color:#46536a;">
+            Whether you're reaching out about a project, technical opportunity, collaboration, or a professional conversation, I look forward to learning more.
+          </p>
+          <p style="margin:24px 0 5px;font-size:15px;line-height:1.7;color:#46536a;">Thank you again for connecting.</p>
+          <p style="margin:20px 0 0;font-size:15px;color:#46536a;">Best regards,</p>
+        </td></tr>
+
+        <tr><td style="padding:5px 30px 30px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:2px solid #e7edf6;">
+            <tr><td style="padding-top:21px;">
+              <div style="font-size:22px;line-height:1.4;font-weight:bold;color:#142b50;">Abhishek Goud</div>
+              <div style="margin-top:4px;font-size:15px;font-weight:bold;color:#1876d2;">Backend Developer</div>
+              <div style="margin-top:7px;font-size:13px;line-height:1.7;color:#66758d;">Building scalable, reliable and user-focused applications.</div>
+              <div style="margin-top:11px;font-size:13px;line-height:1.9;color:#34445c;"><strong>Expertise:</strong> Laravel · PHP · Node.js · Python · MySQL · System Design</div>
+              <div style="margin-top:12px;font-size:13px;line-height:2.1;color:#34445c;">
+                <strong>Email:</strong> <a href="mailto:abhishek.goud1143@gmail.com" style="color:#1769c2;text-decoration:none;">abhishek.goud1143@gmail.com</a><br>
+                <strong>Phone:</strong> <a href="tel:+917506225051" style="color:#1769c2;text-decoration:none;">+91 7506225051</a><br>
+                <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/abhishek-goud-636404135" style="color:#1769c2;text-decoration:none;">Connect with me</a><br>
+                <strong>GitHub:</strong> <a href="https://github.com/AbhishekRGoud" style="color:#1769c2;text-decoration:none;">View my projects</a><br>
+                <strong>Portfolio:</strong> <a href="https://abhishekrgoud.github.io/" style="color:#1769c2;text-decoration:none;">Visit my portfolio</a>
+              </div>
+            </td></tr>
+          </table>
+        </td></tr>
+
+        <tr><td style="background-color:#101d38;padding:17px 24px;text-align:center;">
+          <p style="margin:0;color:#c5d2e5;font-size:12px;line-height:1.7;">Thank you for connecting with Abhishek Goud.<br>This is an automated acknowledgement of your enquiry.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
 }
 
 async function handleContact(request, env) {
@@ -133,7 +205,6 @@ async function handleContact(request, env) {
     });
   } catch (error) {
     console.error("OWNER_EMAIL_DELIVERY_FAILED:", error.message);
-
     return json({
       ok: false,
       message: "We couldn't deliver your enquiry right now. Please try again in a few minutes."
@@ -145,7 +216,7 @@ async function handleContact(request, env) {
       sender: { name: env.FROM_NAME || "Abhishek Goud", email: env.FROM_EMAIL },
       to: [{ email, name }],
       subject: "Thank you for contacting Abhishek Goud",
-      htmlContent: `<p>Hello ${escapeHtml(name)},</p><p>Thank you for reaching out and for considering Abhishek Goud. Your enquiry has been received successfully.</p><p>I will personally review the details and aim to respond within 24 hours.</p><p>Thank you again for connecting.</p><p>Best regards,<br>Abhishek Goud<br>Backend Engineer</p>`,
+      htmlContent: buildAcknowledgementHtml(name),
     });
   } catch (error) {
     console.error("Acknowledgement email failed:", error.message);
