@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T00:00:00+05:30",
+  "posts": [
+    {
+      "title": "A good backend developer protects the system that already works",
+      "date": "2026-12-06",
+      "excerpt": "Adding a feature is only one part of backend work. The bigger responsibility is making sure existing business workflows continue to work reliably. I focus on understanding business logic, checking transactions and consistency, handling retries safely, writing regression tests, and verifying the complete workflow after implementation.",
+      "content": "A good backend developer doesn't just write code. They protect the system that already works.\n\nIn real-world projects, adding a feature is only one part of the job. The bigger responsibility is making sure existing business workflows continue to work reliably.\n\nBefore changing an established backend flow, I focus on:\n• Understanding the current business logic and state transitions\n• Checking database transactions and consistency\n• Handling retries and duplicate requests safely\n• Writing regression tests around existing behaviour\n• Reviewing logs and verifying the complete workflow after implementation\n\nMy approach is simple: Understand → Design → Implement → Test → Verify.\n\nWorking with Laravel, PHP, PostgreSQL, MySQL, Redis and REST APIs has reinforced one important lesson: reliable backend engineering is about protecting business behaviour, not just delivering new endpoints.\n\nWhat's one engineering practice you follow to keep existing systems stable while shipping new features?",
+      "tags": [
+        "Laravel",
+        "PHP",
+        "Backend Development",
+        "Software Engineering",
+        "REST APIs"
+      ],
+      "linkedinUrl": "https://www.linkedin.com/in/abhishek-goud-636404135/recent-activity/all/",
+      "readTime": "2 MIN READ"
+    }
+  ]
+}
