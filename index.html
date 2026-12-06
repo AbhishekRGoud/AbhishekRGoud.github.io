@@ -136,6 +136,25 @@
 .contact-cta-note{font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
 @media(max-width:560px){.contact-cta-row{align-items:flex-start;flex-direction:column;gap:12px;margin-top:22px}.contact-cta-button{min-height:48px}}
 .turnstile-field{display:flex;justify-content:flex-start;min-height:66px}.turnstile-field>div{max-width:100%}
+
+/* LinkedIn / engineering journal */
+.blog-section{background:linear-gradient(180deg,#0b111c,#0d1420 55%,#080b12);border-block:1px solid var(--line)}
+.blog-toolbar{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:7px;background:#101725;margin-bottom:17px;color:#91a1b8;font:9px var(--mono);letter-spacing:.1em}
+.blog-toolbar a{margin-left:auto;color:var(--cyan)}
+.blog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.blog-card{display:flex;flex-direction:column;min-height:270px;padding:25px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#131e2e,#0c1420);transition:transform .25s,border-color .25s}
+.blog-card:hover{transform:translateY(-5px);border-color:#67e8f969}
+.blog-meta{display:flex;justify-content:space-between;gap:12px;color:#8192a9;font:8px var(--mono);letter-spacing:.1em}
+.blog-card h3{font:600 23px/1.2 var(--display);letter-spacing:-.04em;margin:24px 0 12px}
+.blog-card p{color:var(--muted);font-size:12px;line-height:1.9;white-space:pre-line;margin:0}
+.blog-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.blog-tags span{padding:5px 7px;border:1px solid var(--line);border-radius:3px;color:#9eafc3;font:8px var(--mono)}
+.blog-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:22px}
+.blog-actions a{color:var(--cyan);font:9px var(--mono);letter-spacing:.08em}
+.blog-empty{grid-column:1/-1;padding:28px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.8}
+.blog-note{color:#708198;font:9px/1.7 var(--mono);margin:15px 0 0}
+@media(max-width:760px){.blog-grid{grid-template-columns:1fr}}
+
 </style>
 <!-- Google Tag Manager -->
 <script>
@@ -157,7 +176,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="site-header shell">
   <a class="brand" href="#top" aria-label="Abhishek Goud home"><span class="brand-mark"><img src="/favicon.svg?v=1" alt="AG logo" width="38" height="38"></span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="nav" id="nav"><a href="/about/">ABOUT</a><a href="/laravel-developer/">LARAVEL EXPERTISE</a><a href="/projects/">PROJECTS</a><a href="#resume">RESUME</a><a href="#github">GITHUB</a><a class="nav-cta" href="#contact" data-open-contact>LET’S CONNECT <span>↗</span></a></nav>
+  <nav class="nav" id="nav"><a href="/about/">ABOUT</a><a href="/laravel-developer/">LARAVEL EXPERTISE</a><a href="/projects/">PROJECTS</a><a href="#resume">RESUME</a><a href="#github">GITHUB</a><a href="#blog">BLOG</a><a class="nav-cta" href="#contact" data-open-contact>LET’S CONNECT <span>↗</span></a></nav>
 </header>
 <main id="top">
 <section class="hero shell">
@@ -278,6 +297,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="github-toolbar reveal"><span class="live-dot"></span><span id="repo-status">CONNECTING TO GITHUB API</span><a href="https://github.com/AbhishekRGoud?tab=repositories" target="_blank" rel="noreferrer">VIEW ALL REPOSITORIES ↗</a></div>
   <div class="repo-grid" id="repo-grid"><div class="repo-empty">Loading public repositories…</div></div>
   <p class="repo-note">Repository data is fetched from GitHub at page load. Public visibility does not imply sole authorship; forks are labelled as such.</p>
+</div></section>
+
+
+<section class="section blog-section" id="blog"><div class="shell">
+  <div class="section-kicker reveal">07 / ENGINEERING JOURNAL</div>
+  <div class="section-head reveal"><h2>Notes from<br><em>the work.</em></h2><p class="section-intro">Short, practical thoughts on backend engineering, Laravel, APIs, databases, reliability, and the lessons behind building software.</p></div>
+  <div class="blog-toolbar reveal"><span class="live-dot"></span><span id="blog-status">LOADING ENGINEERING NOTES</span><a href="https://www.linkedin.com/in/abhishek-goud-636404135/recent-activity/all/" target="_blank" rel="noreferrer">FOLLOW ON LINKEDIN ↗</a></div>
+  <div class="blog-grid" id="blog-grid"><div class="blog-empty">Loading the latest engineering notes…</div></div>
+  <p class="blog-note">Posts are published on LinkedIn and mirrored here for easy reading. Each entry links back to LinkedIn for the original discussion.</p>
 </div></section>
 
 <section class="contact-section shell" id="contact">
@@ -404,6 +432,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     raf=requestAnimationFrame(draw);};
   if(ctx){resize();draw();window.addEventListener("resize",resize,{passive:true});}
   document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else if(ctx)draw();});
+
+
+  const blogGrid=document.getElementById("blog-grid"),blogStatus=document.getElementById("blog-status");
+  if(blogGrid&&blogStatus){
+    fetch("/data/linkedin-posts.json?v="+Date.now(),{headers:{Accept:"application/json"}})
+      .then(response=>{if(!response.ok)throw new Error("Blog feed "+response.status);return response.json();})
+      .then(payload=>{
+        const posts=Array.isArray(payload.posts)?payload.posts:[];
+        blogStatus.textContent=posts.length+" PUBLISHED ENGINEERING NOTES";
+        if(!posts.length){blogGrid.innerHTML='<div class="blog-empty">The next engineering note will appear here after it is published on LinkedIn.</div>';return;}
+        blogGrid.innerHTML=posts.slice(0,12).map(post=>{
+          const date=post.date?new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric"}).format(new Date(post.date)):"";
+          const tags=Array.isArray(post.tags)?post.tags:[];
+          return '<article class="blog-card"><div class="blog-meta"><span>ENGINEERING JOURNAL</span><span>'+escapeHTML(date)+'</span></div><h3>'+escapeHTML(post.title||"Engineering note")+'</h3><p>'+escapeHTML(post.excerpt||post.content||"")+'</p><div class="blog-tags">'+tags.slice(0,5).map(tag=>'<span>'+escapeHTML(tag)+'</span>').join("")+'</div><div class="blog-actions"><a href="'+escapeHTML(post.linkedinUrl||"https://www.linkedin.com/in/abhishek-goud-636404135/recent-activity/all/")+'" target="_blank" rel="noreferrer">READ ORIGINAL ON LINKEDIN ↗</a><span class="blog-meta">'+escapeHTML(post.readTime||"")+'</span></div></article>';
+        }).join("");
+      }).catch(()=>{blogStatus.textContent="ENGINEERING JOURNAL TEMPORARILY UNAVAILABLE";blogGrid.innerHTML='<div class="blog-empty">The journal could not be loaded right now. Please visit <a href="https://www.linkedin.com/in/abhishek-goud-636404135/recent-activity/all/" target="_blank" rel="noreferrer">LinkedIn ↗</a> to read the latest posts.</div>';});
+  }
 
   const grid=document.getElementById("repo-grid"),status=document.getElementById("repo-status");
   const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
