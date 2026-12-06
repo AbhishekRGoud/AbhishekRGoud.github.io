@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T00:00:00+05:30",
+  "updatedAt": "2026-12-06T23:00:00+05:30",
   "posts": [
+    {
+      "id": "https://www.linkedin.com/feed/update/urn:li:activity:7535410446455947265/",
+      "title": "Choosing hybrid retrieval for a RAG system",
+      "date": "2026-12-06",
+      "excerpt": "Vector search finds semantically similar content, but exact technical identifiers can require keyword matching. This post explores why hybrid retrieval and measuring retrieval quality matter when designing a RAG system.",
+      "content": "One decision that matters when designing a RAG system is choosing how documents are retrieved.\n\nVector search is useful because it finds content based on semantic similarity. But semantic similarity is not always the same as relevance.\n\nFor example, imagine someone asks a knowledge assistant to find documentation for an exact error code, API endpoint, or database column.\n\nA semantically similar paragraph may not contain the exact identifier they're looking for.\n\nThat's where hybrid retrieval becomes interesting.\n\nCombining keyword-based search with vector search can help cover two different needs:\n\n- Keyword search helps find exact terms, identifiers, and technical names.\n- Vector search helps find conceptually related information, even when the wording differs.\n\nThe important engineering decision isn't simply choosing one search method over another. It's understanding what users search for, what the knowledge base contains, and how retrieval quality will be evaluated.\n\nI'd also measure retrieval quality before adding more complexity, such as reranking or larger models.\n\nA RAG system is only as useful as the context it retrieves.\n\nI'm exploring these architecture decisions as part of my AI engineering learning journey.\n\n#RAG #AIEngineering #BackendDevelopment",
+      "tags": [
+        "RAG",
+        "AI Engineering",
+        "Backend Development"
+      ],
+      "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7535410446455947265/",
+      "readTime": "2 MIN READ"
+    },
     {
       "title": "A good backend developer protects the system that already works",
       "date": "2026-12-06",
