@@ -27,3 +27,6 @@ a,button{ -webkit-tap-highlight-color:transparent }
 @media(hover:none){.interactive-card:hover{transform:none}.interactive-card:before{display:none}}
 @media(max-width:760px){html{scroll-padding-top:70px}#contact,.contact-section{scroll-margin-top:70px}.contact-modal .modal-dialog{max-height:calc(100dvh - 20px)!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-reveal{opacity:1;transform:none;transition:none}.interactive-card,.interactive-card:before{transition:none}.interactive-card:hover{transform:none}}
+
+.gtm-frame{display:none;visibility:hidden}
+.section-followup{margin-top:22px}
