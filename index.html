@@ -57,6 +57,7 @@
 
 <!-- End Google Tag Manager -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=2">
+<link rel="stylesheet" href="/assets/css/site-enhancements.css?v=1">
 </head>
 <body class="loading">
 <!-- Google Tag Manager (noscript) -->
@@ -66,7 +67,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="preloader" aria-hidden="true"><div class="loader-inner"><div class="loader-brand">AG / ENGINEERING PORTFOLIO</div><div class="loader-track"><span></span></div><div class="loader-caption"><span>INITIALIZING EXPERIENCE</span><span>100%</span></div></div></div>
 <div id="ambient"></div><div class="noise"></div>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="/" aria-label="Abhishek Goud home"><span class="brand-mark"><img src="/favicon.svg?v=1" alt="AG logo" width="38" height="38"></span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a>
+<a class="brand" href="/" aria-label="Abhishek Goud home"><span class="brand-mark"><img src="/assets/brand-mark.svg" alt="AG logo" width="38" height="38"></span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a>
 <button class="menu-toggle" id="menuToggle" data-site-menu-toggle aria-label="Toggle navigation" aria-expanded="false">☰</button>
 <nav class="nav" id="nav" aria-label="Main navigation"><a href="/about/">ABOUT</a><a href="/laravel-developer/">LARAVEL EXPERTISE</a><a href="/projects/">PROJECTS</a><a href="/resume.html">RESUME</a><a href="/#github">GITHUB</a><a href="/blog/">BLOG</a><a class="nav-cta" href="/?contact=1">LET’S CONNECT <span>↗</span></a></nav>
 </div></header>
@@ -215,7 +216,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 </main>
-<footer class="footer shell"><div class="footer-inner"><a class="brand" href="#top"><span class="brand-mark"><img src="/favicon.svg?v=1" alt="AG logo" width="38" height="38"></span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a><span><a href="/about/">ABOUT</a> · <a href="/laravel-developer/">LARAVEL EXPERTISE</a> · <a href="/projects/">PROJECTS</a></span><a href="#top">BACK TO TOP ↑</a></div></footer>
+<footer class="footer shell"><div class="footer-inner"><a class="brand" href="#top"><span class="brand-mark"><img src="/assets/brand-mark.svg" alt="AG logo" width="38" height="38"></span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a><span><a href="/about/">ABOUT</a> · <a href="/laravel-developer/">LARAVEL EXPERTISE</a> · <a href="/projects/">PROJECTS</a></span><a href="#top">BACK TO TOP ↑</a></div></footer>
 
 <div class="contact-modal" id="contactModal" aria-hidden="true">
  <div class="modal-backdrop" data-close-contact></div>
@@ -230,7 +231,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <div class="form-field"><label for="modal-name">♙ FULL NAME *</label><input id="modal-name" name="name" type="text" placeholder="Your full name" autocomplete="name" minlength="2" maxlength="100" required></div>
    <div class="form-field"><label for="modal-company">▦ COMPANY NAME</label><input id="modal-company" name="company" type="text" placeholder="Company / organisation" autocomplete="organization" maxlength="120"></div>
    <div class="form-field"><label for="modal-email">✉ EMAIL ADDRESS *</label><input id="modal-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" maxlength="254" required></div>
-   <div class="form-field"><label for="modal-phone">⌕ PHONE NUMBER *</label><input id="modal-phone" name="phone" type="tel" placeholder="+91 ..." autocomplete="tel" minlength="7" maxlength="24" pattern="[+0-9() .-]{7,24}" required></div>
+   <div class="form-field"><label for="modal-phone">⌕ PHONE NUMBER *</label><div class="phone-input-group"><select id="phone-country" aria-label="Country calling code"><option value="+91" selected>🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+971">🇦🇪 +971</option><option value="+966">🇸🇦 +966</option><option value="+974">🇶🇦 +974</option><option value="+968">🇴🇲 +968</option><option value="+965">🇰🇼 +965</option><option value="+973">🇧🇭 +973</option><option value="+61">🇦🇺 +61</option><option value="+64">🇳🇿 +64</option><option value="+65">🇸🇬 +65</option><option value="+60">🇲🇾 +60</option><option value="+62">🇮🇩 +62</option><option value="+63">🇵🇭 +63</option><option value="+81">🇯🇵 +81</option><option value="+82">🇰🇷 +82</option><option value="+86">🇨🇳 +86</option><option value="+33">🇫🇷 +33</option><option value="+49">🇩🇪 +49</option><option value="+39">🇮🇹 +39</option><option value="+34">🇪🇸 +34</option><option value="+31">🇳🇱 +31</option><option value="+41">🇨🇭 +41</option><option value="+27">🇿🇦 +27</option><option value="+234">🇳🇬 +234</option><option value="+254">🇰🇪 +254</option><option value="+55">🇧🇷 +55</option><option value="+52">🇲🇽 +52</option><option value="+7">🇷🇺 +7</option></select><input id="modal-phone" name="phone" type="tel" placeholder="98765 43210" autocomplete="tel-national" minlength="6" maxlength="20" pattern="[0-9() .-]{6,20}" required></div></div>
    <div class="form-field full"><label for="modal-subject">✧ SUBJECT *</label><input id="modal-subject" name="subject" type="text" placeholder="Job opportunity / Freelance project / Collaboration" minlength="4" maxlength="160" required></div>
    <div class="form-field full"><label for="modal-message">☷ MESSAGE *</label><textarea id="modal-message" name="message" placeholder="Tell me about the role, project, team, expectations, and next steps..." minlength="20" maxlength="5000" required></textarea></div>
    <div class="form-field full"><label for="modal-file">↥ JOB DESCRIPTION / REQUIREMENT FILE</label><input id="modal-file" name="attachment" type="file" accept=".pdf,.doc,.docx,.txt"><span class="form-help">PDF, DOC, DOCX or TXT · Maximum 4 MB · Optional</span></div>
