@@ -30,3 +30,5 @@ a,button{ -webkit-tap-highlight-color:transparent }
 
 .gtm-frame{display:none;visibility:hidden}
 .section-followup{margin-top:22px}
+
+.accent-text{color:var(--cyan,#67e8f9)}
