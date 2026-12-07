@@ -13,3 +13,33 @@
 .site-header .nav a.nav-cta{padding:11px 15px!important;border:1px solid #67e8f94a!important;border-radius:5px!important;color:#67e8f9!important}
 .site-header .nav a.nav-cta:hover{background:#67e8f910!important}
 @media(max-width:760px){.site-header{height:64px!important;padding:0 18px!important}.site-header .header-inner{gap:12px!important}.site-header .menu-toggle{display:block!important}.site-header .nav{display:none!important;position:absolute!important;top:63px!important;left:0!important;right:0!important;padding:20px 22px!important;background:#0b111d!important;border:1px solid rgba(169,190,218,.14)!important;border-top:0!important;box-shadow:0 18px 30px #0007!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important}.site-header .nav.open{display:flex!important}.site-header .nav a.nav-cta{justify-content:center!important}.site-header .brand-name{font-size:10px!important}}
+
+/* Portfolio-wide readability, anchor and interaction fixes. */
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-size:16px;line-height:1.75}
+p,li{font-size:inherit}
+.site-header{min-height:68px!important}
+.site-header .nav,.site-header .nav a{font-size:12px!important}
+.section-kicker,.expertise-num,.case-top,.process small,.repo-meta-top,.repo-bottom,.blog-meta,.blog-tags span{font-size:10px!important}
+.section-intro,.about-copy,.expertise-card p,.case-card p,.process p,.repo-card p,.blog-card p,.contact-panel p{font-size:14px!important;line-height:1.8!important}
+.expertise-card h3,.process h3{font-size:19px!important}
+.expertise-tags span,.case-tags span,.repo-labels span{font-size:10px!important}
+.blog-card h3{font-size:24px!important}
+.blog-actions a{font-size:11px!important}
+.blog-note{font-size:11px!important;line-height:1.7!important}
+.eyebrow{font-size:12px!important}
+.lead{font-size:clamp(18px,2vw,21px)!important}
+.card p,.article p,.article li{font-size:16px!important}
+.site-header .nav a:focus-visible,.site-header button:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #67e8f9;outline-offset:4px}
+#contact,.contact-section{scroll-margin-top:88px}
+.contact-modal{overscroll-behavior:contain}
+.modal-dialog{max-height:min(88dvh,900px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.modal-open{overflow:hidden}
+@media(max-width:760px){
+ html{scroll-padding-top:72px}
+ .site-header{height:64px!important}
+ #contact,.contact-section{scroll-margin-top:72px}
+ .expertise-card p,.case-card p,.process p,.repo-card p,.blog-card p,.contact-panel p{font-size:14px!important}
+ .modal-dialog{max-height:90dvh;padding:24px 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
