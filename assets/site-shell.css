@@ -43,3 +43,12 @@ body.modal-open{overflow:hidden}
  .modal-dialog{max-height:90dvh;padding:24px 18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Keep the contact dialog fully scrollable on short screens and small viewports. */
+.contact-modal{overflow-y:auto!important;overflow-x:hidden!important;align-items:start!important}
+.contact-modal .modal-dialog{margin:auto!important;max-height:calc(100dvh - 40px)!important;min-height:0!important}
+@media(max-width:760px){
+ .contact-modal{padding:12px!important}
+ .contact-modal .modal-dialog{width:100%!important;max-height:calc(100dvh - 24px)!important;margin:auto!important}
+}
