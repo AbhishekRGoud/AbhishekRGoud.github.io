@@ -39,14 +39,14 @@
 }
 .site-header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:50;width:min(1190px,calc(100% - 64px));margin:0 auto}.site-header .brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}.site-header .brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:11px;overflow:hidden;box-shadow:0 0 28px #67e8f927}.site-header .brand-mark img{width:100%;height:100%;object-fit:cover}.site-header .brand-name{font:700 11px/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;color:var(--ink)}.site-header .brand-name small{display:block;color:var(--soft,#66758a);font:9px 'DM Mono',monospace;letter-spacing:.12em;margin-top:4px}.site-header .nav{display:flex;gap:clamp(14px,2.2vw,32px);align-items:center;color:#b4c0d0;font-size:11px;font-weight:700}.site-header .nav a{color:inherit;text-decoration:none;transition:color .2s}.site-header .nav a:hover{color:var(--cyan)}.site-header .nav .nav-cta{border:1px solid #67e8f94a;padding:11px 15px;border-radius:5px;color:var(--cyan);display:inline-flex;align-items:center;gap:8px}.site-header .menu-toggle{display:none;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 11px;border-radius:6px;cursor:pointer}@media(max-width:650px){.site-header{width:calc(100% - 38px);height:72px}.site-header .menu-toggle{display:block}.site-header .nav{display:none;position:absolute;top:71px;left:0;right:0;padding:20px;background:#0b111d;border:1px solid var(--line);border-radius:0 0 9px 9px;flex-direction:column;align-items:stretch;gap:19px}.site-header .nav.open{display:flex}.site-header .nav .nav-cta{justify-content:center}}
 </style>
-<link rel="stylesheet" href="/assets/site-shell.css?v=1">
+<link rel="stylesheet" href="/assets/site-shell.css?v=2">
 </head>
 <body>
-<header class="site-header shell">
-  <a class="brand" href="/" aria-label="Abhishek Goud home"><span class="brand-mark"><img src="/favicon.svg?v=1" alt="AG logo" width="38" height="38"></span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="nav" id="nav" aria-label="Main navigation"><a href="/about/">ABOUT</a><a href="/laravel-developer/">LARAVEL EXPERTISE</a><a href="/projects/">PROJECTS</a><a href="/#resume">RESUME</a><a href="/#github">GITHUB</a><a class="nav-cta" href="/#contact">LET’S CONNECT <span>↗</span></a></nav>
-</header>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="/" aria-label="Abhishek Goud home"><span class="brand-mark"><img src="/favicon.svg?v=1" alt="AG logo" width="38" height="38"></span><span class="brand-name">ABHISHEK GOUD<small>BACKEND ENGINEER</small></span></a>
+<button class="menu-toggle" id="menuToggle" data-site-menu-toggle aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="/about/">ABOUT</a><a href="/laravel-developer/">LARAVEL EXPERTISE</a><a href="/projects/">PROJECTS</a><a href="/resume.html">RESUME</a><a href="/#github">GITHUB</a><a href="/blog/">BLOG</a><a class="nav-cta" href="/#contact">LET’S CONNECT <span>↗</span></a></nav>
+</div></header>
 <main class="shell">
 <section class="hero">
 <div class="eyebrow">PHP · Laravel · Backend Engineering</div>
