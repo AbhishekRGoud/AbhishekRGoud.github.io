@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn a query-first approach to PostgreSQL and MySQL indexes for Laravel APIs, including composite indexes, EXPLAIN plans and write-cost trade-offs.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://abhishekrgoud.github.io/articles/postgresql-indexing-laravel-apis/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Database Indexing for Laravel APIs: A Practical Query-First Guide">
+<meta property="og:description" content="A practical guide to choosing indexes from real query patterns in PostgreSQL and MySQL applications.">
+<meta property="og:url" content="https://abhishekrgoud.github.io/articles/postgresql-indexing-laravel-apis/">
+<meta property="article:published_time" content="2026-12-07">
+<title>Database Indexing for Laravel APIs: A Practical Query-First Guide | Abhishek Goud</title>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TechArticle",
+  "headline":"Database Indexing for Laravel APIs: A Practical Query-First Guide",
+  "description":"A practical guide to choosing indexes from real query patterns in PostgreSQL and MySQL applications.",
+  "datePublished":"2026-12-07",
+  "dateModified":"2026-12-07",
+  "author":{"@type":"Person","name":"Abhishek Goud","url":"https://abhishekrgoud.github.io/"},
+  "mainEntityOfPage":"https://abhishekrgoud.github.io/articles/postgresql-indexing-laravel-apis/",
+  "about":["Database Indexing","PostgreSQL","MySQL","Laravel","Query Optimization"]
+}
+</script>
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#101725;--ink:#f4f7fb;--muted:#aab7c8;--line:#263244;--cyan:#67e8f9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--max:900px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#14243b 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,Segoe UI,sans-serif}.shell{width:min(var(--max),calc(100% - 40px));margin:auto}header{padding:22px 0;border-bottom:1px solid var(--line)}header .shell,footer .shell{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}.brand{color:var(--ink);font-weight:800;letter-spacing:.1em;text-decoration:none;font-size:12px}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a,footer a{color:var(--cyan);text-decoration:none;font-size:13px}.article{padding:70px 0 90px}.eyebrow{color:var(--cyan);font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase}.article h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.055em;margin:18px 0}.dek{font-size:20px;line-height:1.65;color:#d1dbe8;max-width:780px}.meta{color:#8392a7;font:11px var(--mono);margin:22px 0 38px}.article h2{font-size:27px;line-height:1.2;margin:44px 0 14px}.article h3{font-size:19px;margin:28px 0 8px}.article p,.article li{color:var(--muted)}.article a{color:var(--cyan)}.article ul,.article ol{padding-left:24px}.article li{margin:8px 0}.callout{border-left:3px solid var(--cyan);background:#101b2a;padding:16px 20px;margin:24px 0;color:#d4dfed}.article pre{overflow-x:auto;background:#050a12;border:1px solid var(--line);border-radius:9px;padding:18px;color:#d5e4f7;font:13px/1.7 var(--mono)}.article code{font-family:var(--mono);font-size:.9em}.article :not(pre)>code{background:#182538;padding:2px 5px;border-radius:4px}.related{border-top:1px solid var(--line);margin-top:55px;padding-top:25px}.related a{display:inline-block;margin:6px 14px 6px 0}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}@media(max-width:600px){.article{padding:48px 0 65px}.dek{font-size:18px}.article h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="shell"><a class="brand" href="/">ABHISHEK GOUD · BACKEND ENGINEER</a><nav class="nav" aria-label="Main navigation"><a href="/laravel-developer/">Laravel expertise</a><a href="/projects/">Projects</a><a href="/about/">About</a></nav></div></header>
+<main class="shell article">
+<div class="eyebrow">PostgreSQL · MySQL · Query Optimization</div>
+<h1>Database Indexing for Laravel APIs: A Practical Query-First Guide</h1>
+<p class="dek">Good indexes come from the queries an application actually runs. Start with the filter, sort and join patterns, then verify the database execution plan before changing the schema.</p>
+<div class="meta">BY ABHISHEK GOUD · 7 DECEMBER 2026 · 8 MIN READ</div>
+<p>Database indexes are one of the most useful tools for improving API response time, but adding more indexes is not a universal performance strategy. Every index consumes storage and adds work to inserts, updates and deletes. An index that does not match a real query can increase maintenance cost without improving the endpoint that matters.</p>
+<p>For Laravel applications using PostgreSQL or MySQL, a practical process is query-first: find the expensive query, understand its shape, inspect the execution plan, design a candidate index and measure again.</p>
+
+<h2>1. Start with the SQL generated by the application</h2>
+<p>Do not design an index from a model name or a guess about which column looks important. Identify the real SQL query and note:</p>
+<ul>
+<li>Columns used in equality and range filters</li>
+<li>Columns used for joins</li>
+<li>Sort order and pagination strategy</li>
+<li>Selected columns and expected row count</li>
+<li>How frequently the query runs and how much data it scans</li>
+</ul>
+<p>For example, an API endpoint that lists a user's recent bookings might generate a query similar to:</p>
+<pre><code>SELECT id, status, created_at
+FROM bookings
+WHERE customer_id = ?
+  AND status = ?
+ORDER BY created_at DESC
+LIMIT 20;</code></pre>
+<p>The useful index depends on the actual distribution, table size and database engine. The query shape suggests a candidate composite index on the filter columns followed by the ordering column, but the execution plan must confirm whether it helps.</p>
+
+<h2>2. Understand composite index order</h2>
+<p>A composite index stores multiple columns in a defined order. That order matters. In many common B-tree access patterns, the leading columns are especially important for narrowing the search. An index on <code>(customer_id, status, created_at)</code> is not interchangeable with an index on <code>(created_at, status, customer_id)</code>.</p>
+<p>When designing a candidate index, consider equality filters, range conditions and ordering together. Avoid applying a simplistic “most selective column first” rule without considering the complete query and the database engine's planner.</p>
+<pre><code>// Laravel migration example
+Schema::table('bookings', function (Blueprint $table) {
+    $table->index(
+        ['customer_id', 'status', 'created_at'],
+        'bookings_customer_status_created_idx'
+    );
+});</code></pre>
+<p>This is an example index for the query above, not a recommendation to add it blindly. Confirm with representative data and an execution plan. Also check whether an existing index already has a useful leading-column prefix.</p>
+
+<h2>3. Use EXPLAIN to test the hypothesis</h2>
+<p>PostgreSQL and MySQL both provide execution-plan tools. Use the form appropriate to the database and environment:</p>
+<pre><code>-- PostgreSQL
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, status, created_at
+FROM bookings
+WHERE customer_id = 42
+  AND status = 'pending'
+ORDER BY created_at DESC
+LIMIT 20;</code></pre>
+<pre><code>-- MySQL
+EXPLAIN
+SELECT id, status, created_at
+FROM bookings
+WHERE customer_id = 42
+  AND status = 'pending'
+ORDER BY created_at DESC
+LIMIT 20;</code></pre>
+<p>In PostgreSQL, <code>ANALYZE</code> executes the statement. Use it carefully, especially for statements that modify data. Compare estimated and actual rows, scan types, buffer activity and execution time. In MySQL, inspect the chosen key, access type, estimated rows and whether extra sorting or temporary work is involved. Plans depend on statistics and data distribution, so test with representative data.</p>
+
+<h2>4. Know when a partial or specialized index helps</h2>
+<p>PostgreSQL supports partial indexes, which index only rows matching a predicate. They can be useful when a query repeatedly targets a relatively small subset, such as active records. The query predicate must be compatible with the index predicate for the planner to use it.</p>
+<pre><code>CREATE INDEX CONCURRENTLY bookings_pending_created_idx
+ON bookings (created_at)
+WHERE status = 'pending';</code></pre>
+<p><code>CREATE INDEX CONCURRENTLY</code> has operational constraints in PostgreSQL and cannot run inside a normal transaction block. Plan the migration accordingly, monitor the build and verify the index state before relying on it.</p>
+<p>PostgreSQL also offers GIN indexes for suitable array and JSONB search patterns. MySQL has different capabilities and syntax for generated columns and JSON indexing. Choose the index type based on the operator and query pattern, not because the column contains JSON.</p>
+
+<h2>5. Avoid common indexing mistakes</h2>
+<ul>
+<li><strong>Indexing every filtered column independently:</strong> a composite index may better match a combined filter and sort pattern.</li>
+<li><strong>Duplicating existing indexes:</strong> inspect current indexes and their leading columns before adding another.</li>
+<li><strong>Ignoring write cost:</strong> every additional index can slow writes and increase storage.</li>
+<li><strong>Testing only tiny local datasets:</strong> the planner may choose a different strategy with production-like cardinality and distribution.</li>
+<li><strong>Ignoring pagination:</strong> deep offset pagination can remain expensive even when filtering is indexed; keyset pagination may fit some workloads better.</li>
+<li><strong>Skipping deployment planning:</strong> index creation on large tables can affect locks, I/O and availability. Use engine-specific online or concurrent strategies where appropriate.</li>
+</ul>
+
+<h2>6. Measure the endpoint after the schema change</h2>
+<p>Database plan improvements matter only if the application endpoint benefits. Compare response time, rows examined, query count, memory and write latency before and after the change. Check the impact on inserts and updates, not only the read endpoint.</p>
+<p>In Laravel, query logging and application performance monitoring can help identify slow statements. Avoid leaving verbose query logging enabled in production if it creates excessive overhead or captures sensitive values. Record enough context to diagnose the query without exposing credentials or personal data.</p>
+<div class="callout">An index is a performance hypothesis. The execution plan and measured workload are the evidence.</div>
+
+<h2>Practical review checklist</h2>
+<ol>
+<li>Capture the exact slow SQL and its real filter/order/join pattern.</li>
+<li>Review existing indexes and table statistics.</li>
+<li>Write down why the proposed column order matches the query.</li>
+<li>Inspect the execution plan before and after on representative data.</li>
+<li>Account for write overhead, storage and safe index deployment.</li>
+<li>Measure the API endpoint and adjacent workloads after release.</li>
+</ol>
+<p>Indexing is most effective when it follows evidence. A small set of well-matched indexes is usually easier to understand and maintain than a collection of speculative indexes.</p>
+<div class="related"><h2>Continue exploring</h2><a href="/laravel-developer/">Laravel and PHP backend engineering</a><a href="/articles/laravel-workflow-reliability/">Protecting existing Laravel workflows</a><a href="/projects/">Selected backend project case studies</a></div>
+</main>
+<footer><div class="shell"><span>© Abhishek Goud · Senior Laravel Developer</span><span><a href="/articles/">Engineering articles</a> · <a href="/">Portfolio home</a></span></div></footer>
+</body></html>

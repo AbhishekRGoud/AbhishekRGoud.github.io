@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A practical Laravel backend guide to mapping existing workflows, protecting state transitions, using transactions, handling retries and testing changes safely.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://abhishekrgoud.github.io/articles/laravel-workflow-reliability/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Change a Laravel Backend Without Breaking Existing Workflows">
+<meta property="og:description" content="A practical method for understanding existing behaviour, protecting data consistency and validating backend changes.">
+<meta property="og:url" content="https://abhishekrgoud.github.io/articles/laravel-workflow-reliability/">
+<meta property="article:published_time" content="2026-12-07">
+<title>How to Change a Laravel Backend Without Breaking Existing Workflows | Abhishek Goud</title>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TechArticle",
+  "headline":"How to Change a Laravel Backend Without Breaking Existing Workflows",
+  "description":"A practical Laravel backend guide to mapping existing workflows, protecting state transitions, using transactions, handling retries and testing changes safely.",
+  "datePublished":"2026-12-07",
+  "dateModified":"2026-12-07",
+  "author":{"@type":"Person","name":"Abhishek Goud","url":"https://abhishekrgoud.github.io/"},
+  "mainEntityOfPage":"https://abhishekrgoud.github.io/articles/laravel-workflow-reliability/",
+  "about":["Laravel","Backend Engineering","Software Testing","Database Transactions","Idempotency"]
+}
+</script>
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#101725;--ink:#f4f7fb;--muted:#aab7c8;--line:#263244;--cyan:#67e8f9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--max:900px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#14243b 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,Segoe UI,sans-serif}.shell{width:min(var(--max),calc(100% - 40px));margin:auto}header{padding:22px 0;border-bottom:1px solid var(--line)}header .shell,footer .shell{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}.brand{color:var(--ink);font-weight:800;letter-spacing:.1em;text-decoration:none;font-size:12px}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a,footer a{color:var(--cyan);text-decoration:none;font-size:13px}.article{padding:70px 0 90px}.eyebrow{color:var(--cyan);font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase}.article h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.055em;margin:18px 0}.dek{font-size:20px;line-height:1.65;color:#d1dbe8;max-width:780px}.meta{color:#8392a7;font:11px var(--mono);margin:22px 0 38px}.article h2{font-size:27px;line-height:1.2;margin:44px 0 14px}.article h3{font-size:19px;margin:28px 0 8px}.article p,.article li{color:var(--muted)}.article a{color:var(--cyan)}.article ul,.article ol{padding-left:24px}.article li{margin:8px 0}.callout{border-left:3px solid var(--cyan);background:#101b2a;padding:16px 20px;margin:24px 0;color:#d4dfed}.article pre{overflow-x:auto;background:#050a12;border:1px solid var(--line);border-radius:9px;padding:18px;color:#d5e4f7;font:13px/1.7 var(--mono)}.article code{font-family:var(--mono);font-size:.9em}.article :not(pre)>code{background:#182538;padding:2px 5px;border-radius:4px}.related{border-top:1px solid var(--line);margin-top:55px;padding-top:25px}.related a{display:inline-block;margin:6px 14px 6px 0}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}@media(max-width:600px){.article{padding:48px 0 65px}.dek{font-size:18px}.article h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="shell"><a class="brand" href="/">ABHISHEK GOUD · BACKEND ENGINEER</a><nav class="nav" aria-label="Main navigation"><a href="/laravel-developer/">Laravel expertise</a><a href="/projects/">Projects</a><a href="/about/">About</a></nav></div></header>
+<main class="shell article">
+<div class="eyebrow">Laravel · Backend Reliability · Engineering Practice</div>
+<h1>How to Change a Laravel Backend Without Breaking Existing Workflows</h1>
+<p class="dek">A reliable backend change is not just a working endpoint. It is a change that preserves the behaviour users and other services already depend on.</p>
+<div class="meta">BY ABHISHEK GOUD · 7 DECEMBER 2026 · 7 MIN READ</div>
+<p>In an established application, a feature rarely belongs to one controller or one database table. A booking update may affect customer applications, provider applications, admin dashboards, scheduled jobs, notifications, payment records and reports. A change that looks small in isolation can therefore create a regression somewhere else in the workflow.</p>
+<p>My preferred approach is to understand the current system first, make the expected behaviour explicit, then implement and verify the smallest safe change. This guide outlines a practical workflow for Laravel and PHP applications.</p>
+
+<h2>1. Map the workflow before editing code</h2>
+<p>Start with the complete user journey, not the file where the requested change appears to belong. Identify the entry point, validation, authorization, service layer, database writes, events, jobs, notifications and downstream consumers.</p>
+<ul>
+<li>List the actors involved: customer, provider, administrator and external service.</li>
+<li>Document the important states and the transitions allowed between them.</li>
+<li>Find every API client and scheduled process that reads or changes the same records.</li>
+<li>Record existing rules, including time limits, cancellation rules, pricing and retry behaviour.</li>
+</ul>
+<p>For a booking workflow, a simple state table can expose assumptions that are easy to miss in code:</p>
+<table><thead><tr><th>Current state</th><th>Requested action</th><th>Expected result</th></tr></thead><tbody><tr><td>Pending</td><td>Provider accepts</td><td>Accepted, if the booking is still eligible</td></tr><tr><td>Accepted</td><td>Customer cancels</td><td>Apply the documented cancellation rule</td></tr><tr><td>Completed</td><td>Accept again</td><td>Reject; completed work must not return to an active state</td></tr></tbody></table>
+<p>The table is illustrative. The real transition rules must come from the product requirements and existing domain behaviour.</p>
+
+<h2>2. Keep business rules out of duplicated controller logic</h2>
+<p>Controllers should coordinate HTTP concerns: validate the request, authorize the actor, call the application workflow and return a response. Put reusable business decisions in a focused service or domain operation so that an API endpoint, a scheduled command and an administrative action do not implement slightly different versions of the same rule.</p>
+<p>Before extracting logic, inspect the existing service boundaries. A refactor is not automatically safer because it introduces more classes. The objective is one clear owner for a business rule, with a contract that can be tested.</p>
+
+<h2>3. Protect state changes and data consistency</h2>
+<p>When multiple requests can update the same record, think about concurrency. A read followed by an unconditional write can allow two requests to act on the same old state. Use a database transaction for related writes, and consider a row lock or a conditional update when concurrent transitions must be serialized.</p>
+<pre><code>use Illuminate\Support\Facades\DB;
+
+DB::transaction(function () use ($bookingId) {
+    $booking = Booking::query()
+        ->lockForUpdate()
+        ->findOrFail($bookingId);
+
+    if ($booking->status !== 'pending') {
+        throw new DomainException('Booking is no longer pending.');
+    }
+
+    $booking->status = 'accepted';
+    $booking->save();
+});</code></pre>
+<p>This is a simplified example, not a drop-in implementation. The allowed transition, authorization, exception mapping and any related records must be handled according to the application's domain rules. A lock is useful only when the transaction is short and all competing paths follow a compatible strategy.</p>
+
+<h2>4. Design retries and asynchronous work deliberately</h2>
+<p>Queues and scheduled jobs improve responsiveness, but they introduce retries, duplicate delivery and timing differences. A job may run more than once. A webhook may be retried by the provider. A client may repeat a request after a timeout even though the first request succeeded.</p>
+<ul>
+<li>Make operations idempotent where repeated execution must not create duplicate business effects.</li>
+<li>Use a stable idempotency key or a unique database constraint for operations that must be accepted once.</li>
+<li>Keep external API calls outside long-running database transactions.</li>
+<li>Dispatch work after the database transaction commits when the job depends on newly written records.</li>
+<li>Log correlation identifiers and meaningful failure context without exposing secrets or personal data.</li>
+</ul>
+<p>Do not treat a queue retry count as a substitute for idempotency. Retry policy and duplicate protection solve different problems.</p>
+
+<h2>5. Test the workflow, not only the happy-path method</h2>
+<p>A unit test can prove that a method returns the expected value. A feature test can prove that the API contract, authorization, persistence and response work together. Both may be needed for a high-impact change.</p>
+<ul>
+<li>Test the valid transition and every important invalid transition.</li>
+<li>Test unauthorized actors and missing or stale records.</li>
+<li>Test repeated requests and duplicate job execution where relevant.</li>
+<li>Test transaction rollback when a related write fails.</li>
+<li>Test API response compatibility for mobile and web clients.</li>
+<li>Test boundary conditions such as expiry timestamps, time zones and concurrent updates.</li>
+</ul>
+<p>For a bug fix, first add a regression test that reproduces the reported failure. Then verify the related workflow so that the fix does not simply move the defect to another state or client.</p>
+
+<h2>6. Verify operational behaviour before release</h2>
+<p>After implementation, inspect the application logs, queue failures, scheduled task output and integration responses. Confirm that the expected database state is present and that downstream actions occurred once. If a change affects a public API, compare the response shape and status codes against the existing contract.</p>
+<div class="callout">A useful release question is: “What existing behaviour could this change affect, and what evidence proves that behaviour still works?”</div>
+
+<h2>A practical change checklist</h2>
+<ol>
+<li>Understand the existing flow and its consumers.</li>
+<li>Write down the expected state transitions and failure cases.</li>
+<li>Choose the smallest service and database change that satisfies the requirement.</li>
+<li>Protect transactions, concurrency and duplicate execution.</li>
+<li>Add regression tests for the changed path and adjacent critical paths.</li>
+<li>Review logs, API compatibility and release/rollback expectations.</li>
+</ol>
+<p>Reliable Laravel development is not measured only by how quickly a new feature is added. It is also measured by how carefully existing product behaviour is protected while the system evolves.</p>
+<div class="related"><h2>Continue exploring</h2><a href="/laravel-developer/">Laravel and PHP backend engineering</a><a href="/articles/postgresql-indexing-laravel-apis/">A practical guide to database indexes</a><a href="/projects/">Selected backend project case studies</a></div>
+</main>
+<footer><div class="shell"><span>© Abhishek Goud · Senior Laravel Developer</span><span><a href="/articles/">Engineering articles</a> · <a href="/">Portfolio home</a></span></div></footer>
+</body></html>
