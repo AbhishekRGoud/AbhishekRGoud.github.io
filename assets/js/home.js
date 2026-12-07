@@ -57,7 +57,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if(submitButton){submitButton.disabled=true;submitButton.textContent="SENDING…";}
     if(status)status.textContent="Verifying and sending your enquiry…";
     try{
-      const response=await fetch(WORKER_CONTACT_URL,{method:"POST",body:new FormData(contactForm),headers:{Accept:"application/json"}});
+      const formData=new FormData(contactForm);
+      const phoneInput=document.getElementById("modal-phone");
+      const countryCode=document.getElementById("phone-country")?.value||"+91";
+      const enteredPhone=(phoneInput?.value||"").trim();
+      formData.set("phone",enteredPhone.startsWith("+")?enteredPhone:countryCode+" "+enteredPhone);
+      const response=await fetch(WORKER_CONTACT_URL,{method:"POST",body:formData,headers:{Accept:"application/json"}});
       const result=await response.json().catch(()=>({}));
       if(!response.ok||result.ok!==true)throw new Error(result.message||"We couldn’t submit your enquiry. Please try again.");
       contactForm.hidden=true;
