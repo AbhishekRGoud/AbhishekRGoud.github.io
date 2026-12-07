@@ -1,6 +1,6 @@
 /* Shared responsive navigation for standalone portfolio pages. */
 (() => {
-  const GTM_ID = "GTM-MF57F5N8";
+  const GTM_ID = "GTM-5WB2D6PC";
   window.dataLayer = window.dataLayer || [];
   const gtmAlreadyStarted = window.dataLayer.some(item => item && item.event === "gtm.js");
   if (!gtmAlreadyStarted && !document.getElementById("portfolio-gtm-loader")) {
