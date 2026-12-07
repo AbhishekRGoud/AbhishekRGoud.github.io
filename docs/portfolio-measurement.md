@@ -9,7 +9,15 @@ This document describes the lightweight measurement layer added to the portfolio
 - Existing homepage loader: retained and guarded against duplicate initialization
 - No new analytics vendor, cookie banner, server endpoint, or form-data collection is introduced by this change
 
-The GTM container must be configured and published separately in Google Tag Manager. The repository change only loads the existing container site-wide and pushes events to `dataLayer`.
+The existing GA4 property and web stream have now been verified:
+- GA4 property: `properties/567498311` (Abhishek Goud)
+- Web stream: `abhishekrgoud.github.io`
+- Measurement ID: `G-3CELGX52YG`
+- Existing GTM container: `GTM-MF57F5N8`
+
+The GTM container must still be checked in Google Tag Manager to confirm that a Google tag targets `G-3CELGX52YG` and that the custom event tags below are configured and published. The repository change loads the existing container site-wide and pushes events to `dataLayer`; it does not create or publish GTM tags.
+
+GA4 Admin measurement-health check currently reports one web stream, no configuration issues, and one existing key event named `purchase`. Enhanced Measurement is enabled, including form interactions. Review the existing form interaction events during GTM Preview to avoid interpreting automatic form-submit events as successful enquiries. The custom `portfolio_contact_submit_success` event is the success signal because it fires only after the existing Worker returns success.
 
 ## Events emitted
 
@@ -29,7 +37,7 @@ The event layer deliberately excludes form values, names, company names, email a
 
 1. Open the existing container `GTM-MF57F5N8` and confirm it is the correct portfolio container.
 2. Confirm a GA4 property is available. Do not create a new property until checking whether one already exists.
-3. Configure or verify the GA4 Google tag with the approved Measurement ID.
+3. Configure or verify the GA4 Google tag with Measurement ID `G-3CELGX52YG`.
 4. Create Custom Event triggers using the exact event names listed above.
 5. Map only the safe parameters listed in the table to GA4 event parameters.
 6. Do not enable form-field scraping, automatic form interaction capture, enhanced measurement options that collect user-entered data, or custom variables that read form inputs.
@@ -64,4 +72,4 @@ Annotate major content changes and publication dates so traffic movement can be 
 
 ## Current limitation
 
-The repository contains the existing GTM container ID, but no GA4 Measurement ID or confirmation of the currently published GTM tags was available during this implementation. Therefore, this phase prepares site-wide event delivery and a measurement specification; it does not claim that GA4 reporting is already configured or receiving data.
+The GA4 property and web Measurement ID are confirmed. The property currently has one web stream and no Admin measurement-health issues. However, the currently published GTM tags have not been inspected, so it is not yet confirmed that the GTM container sends data to `G-3CELGX52YG` or that the custom events appear in GA4. Verify these in GTM Preview and GA4 Realtime/DebugView before treating the new events as operational.
