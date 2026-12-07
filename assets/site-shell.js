@@ -19,7 +19,7 @@
 /* Progressive enhancement: subtle scroll reveals and cursor-aware card lighting. */
 (() => {
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cards = document.querySelectorAll(".expertise-card,.case-card,.process-card,.repo-card,.blog-card,.choice,.post,.article,.project,.timeline-card,.card");
+  const cards = document.querySelectorAll(".expertise-card,.case-card,.process-card,.process,.service-card,.skill-card,.education-card,.repo-card,.blog-card,.choice,.post,.article,.project,.timeline-card,.card");
   cards.forEach(card => {
     card.classList.add("interactive-card");
     if (reduceMotion) return;
@@ -30,7 +30,7 @@
     }, {passive:true});
   });
   if (!reduceMotion && "IntersectionObserver" in window) {
-    const targets = document.querySelectorAll("main section,.choice,.post,.article,.project,.expertise-card,.case-card,.process-card,.repo-card,.blog-card,.timeline-card");
+    const targets = document.querySelectorAll("main section,.choice,.post,.article,.project,.expertise-card,.case-card,.process-card,.process,.service-card,.skill-card,.education-card,.repo-card,.blog-card,.timeline-card");
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
