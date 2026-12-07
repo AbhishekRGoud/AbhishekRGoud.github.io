@@ -16,9 +16,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   window.addEventListener("load",()=>setTimeout(()=>{body.classList.remove("loading");body.classList.add("ready");},650));
   setTimeout(()=>{body.classList.remove("loading");body.classList.add("ready");},2200);
 
-  const menu=document.getElementById("menuToggle"),nav=document.getElementById("nav");
-  menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰";});
-  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
 
   const contactModal=document.getElementById("contactModal");
   const contactForm=document.getElementById("portfolioContactForm");
