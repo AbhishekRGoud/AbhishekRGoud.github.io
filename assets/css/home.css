@@ -211,3 +211,12 @@
   background:rgba(103,232,249,.18)!important;
   box-shadow:0 0 0 4px rgba(103,232,249,.13),0 7px 22px rgba(0,0,0,.3)!important;
 }
+
+
+/* Enforce dark glyph rendering on gradient CTA across Chromium/WebKit browsers. */
+.contact-modal .modal-dialog .form-submit > button.modal-submit.btn.btn-primary,
+#contactModal .modal-dialog .form-submit > button.modal-submit.btn.btn-primary{
+  color:#07111c!important;
+  -webkit-text-fill-color:#07111c!important;
+  text-shadow:none!important;
+}
