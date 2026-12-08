@@ -26,3 +26,13 @@ html{scroll-behavior:smooth}body{overflow-x:hidden}
 @media(max-width:850px){.site-header .nav{gap:18px}.site-header .nav a{font-size:11px}}
 @media(max-width:650px){.audience-paths,.contact-page-grid{grid-template-columns:1fr}.audience-paths{padding-bottom:20px}.audience-card{min-height:170px;padding:22px}.contact-page{min-height:auto;padding-top:58px;padding-bottom:65px}.contact-page-hero h1{font-size:clamp(42px,12vw,62px)}.contact-page-lead{font-size:14px}.contact-page-card{padding:20px}.hero-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.audience-card,.contact-page-primary,.contact-page-secondary{transition:none}.audience-card:hover,.contact-page-primary:hover,.contact-page-secondary:hover{transform:none}}
+
+
+/* Homepage readability pass: lift only the undersized utility labels. */
+.hero-meta{font-size:11px}
+.floating-chip{font-size:10px}
+.core-top,.core-footer{font-size:10px}
+.marquee-track{font-size:11px}
+.section-kicker{font-size:10px}
+.blog-toolbar,.blog-meta,.blog-tags span{font-size:10px}
+.blog-actions a{font-size:10px}
