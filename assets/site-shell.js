@@ -130,3 +130,41 @@
     }, 220);
   }
 })();
+
+
+/* Portfolio-wide cursor spotlight: lightweight, throttled and touch/reduced-motion safe. */
+(() => {
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (reduceMotion || !finePointer || document.querySelector(".cursor-aura")) return;
+
+  const aura = document.createElement("div");
+  aura.className = "cursor-aura";
+  aura.setAttribute("aria-hidden", "true");
+  document.body.appendChild(aura);
+
+  let frame = 0;
+  let pointerX = -1000;
+  let pointerY = -1000;
+
+  document.addEventListener("pointermove", (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      aura.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
+      aura.classList.add("is-active");
+      frame = 0;
+    });
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => aura.classList.remove("is-active"));
+  document.addEventListener("pointerdown", () => {
+    aura.animate(
+      [{ opacity: .9, transform: `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%) scale(1)` },
+       { opacity: .55, transform: `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%) scale(.88)` },
+       { opacity: .9, transform: `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%) scale(1)` }],
+      { duration: 260, easing: "ease-out" }
+    );
+  }, { passive: true });
+})();
