@@ -113,7 +113,7 @@ a{color:inherit}
   text-decoration:none;font:500 10px/1 var(--contact-mono);letter-spacing:.09em;
   transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
 }
-.contact-page-primary{
+.contact-page-primary{cursor:pointer;appearance:none;
   border:1px solid var(--contact-cyan);
   background:linear-gradient(110deg,var(--contact-cyan),#9caaff);
   color:#07111c;
