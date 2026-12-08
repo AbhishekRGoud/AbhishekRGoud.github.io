@@ -26,6 +26,8 @@ Adding keywords to these trackers can consume keyword-metric credits; therefore 
 
 Use the exact same query wording, country, language, device and signed-out/private browsing conditions each time. Record the date and the observed result URL/position. Search results vary by location, personalization and time; these observations are directional, not guaranteed rankings.
 
+The profile location remains Mumbai, Maharashtra, India. The portfolio may target remote hiring searches internationally and clearly state that the candidate is open to relocation, but must not imply residence, local employment history or a local office in other countries or cities.
+
 | Group | Example query | Intended landing page |
 |---|---|---|
 | Branded | Abhishek Goud | Homepage |
