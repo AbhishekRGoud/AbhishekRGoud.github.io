@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T23:00:00+05:30",
+  "updatedAt": "2026-12-08T08:07:00+05:30",
   "posts": [
+    {
+      "id": "https://www.linkedin.com/posts/abhishek-goud-636404135_laravel-backenddevelopment-apiarchitecture-share-7535895725109374976-B9MI/",
+      "title": "Idempotency keys: making API retries safe",
+      "date": "2026-12-08",
+      "excerpt": "An API retry should not accidentally become a second business operation. This post explains how idempotency keys, database uniqueness, and transaction-aware handling help protect booking, payment, order, and subscription workflows.",
+      "content": "An API retry should not accidentally become a second business operation.\n\nThis is one of the important details to consider when designing booking, payment, order, and subscription APIs.\n\nNetwork failures happen. A client sends a request, the server processes it, but the response never reaches the client.\n\nThe client retries.\n\nWithout idempotency handling, that retry might create another booking, initiate another payment, or duplicate an order.\n\nA practical approach is to use an idempotency key.\n\nFor example:\n\nPOST /api/bookings\nIdempotency-Key: booking-request-8f31a2\n\nThe backend should:\n\n1. Identify the authenticated user and operation.\n2. Store the idempotency key with a unique database constraint.\n3. Associate it with the operation's processing state.\n4. Return the existing result when the same request is retried.\n5. Reject reuse of the same key with a different request payload.\n\nThere is an important implementation detail here: checking whether a key exists before inserting it is not enough.\n\nTwo concurrent requests can both pass that check.\n\nThe database must enforce uniqueness. The application should handle the resulting conflict safely and return the appropriate existing result.\n\nFor operations involving payments or bookings, this logic should be designed alongside transaction boundaries and failure handling.\n\nIdempotency is not simply a way to prevent duplicate HTTP requests.\n\nIt's a way to make business operations safer when networks, clients, and external integrations behave unpredictably.\n\n#Laravel #BackendDevelopment #APIArchitecture",
+      "tags": [
+        "Laravel",
+        "Backend Development",
+        "API Architecture"
+      ],
+      "linkedinUrl": "https://www.linkedin.com/posts/abhishek-goud-636404135_laravel-backenddevelopment-apiarchitecture-share-7535895725109374976-B9MI/",
+      "readTime": "2 MIN READ"
+    },
     {
       "id": "https://www.linkedin.com/feed/update/urn:li:activity:7535410446455947265/",
       "title": "Choosing hybrid retrieval for a RAG system",
