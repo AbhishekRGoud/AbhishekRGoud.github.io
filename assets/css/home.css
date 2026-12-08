@@ -99,14 +99,3 @@
 .blog-empty{grid-column:1/-1;padding:28px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.8}
 .blog-note{color:#708198;font:9px/1.7 var(--mono);margin:15px 0 0}
 @media(max-width:760px){.blog-grid{grid-template-columns:1fr}}
-
-
-/* Homepage readability pass: lift only the undersized utility labels. */
-.hero-meta{font-size:11px}
-.floating-chip{font-size:10px}
-.core-top,.core-footer{font-size:10px}
-.marquee-track{font-size:11px}
-.section-kicker{font-size:10px}
-.blog-toolbar,.blog-meta,.blog-tags span{font-size:10px}
-.blog-actions a{font-size:10px}
-
