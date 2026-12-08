@@ -99,3 +99,40 @@
 .blog-empty{grid-column:1/-1;padding:28px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.8}
 .blog-note{color:#708198;font:9px/1.7 var(--mono);margin:15px 0 0}
 @media(max-width:760px){.blog-grid{grid-template-columns:1fr}}
+
+
+/* Homepage readability pass: lift only the undersized utility labels. */
+.hero-meta{font-size:11px}
+.floating-chip{font-size:10px}
+.core-top,.core-footer{font-size:10px}
+.marquee-track{font-size:11px}
+.section-kicker{font-size:10px}
+.blog-toolbar,.blog-meta,.blog-tags span{font-size:10px}
+.blog-actions a{font-size:10px}
+
+/* Subtle global pointer spotlight, layered above content without intercepting input. */
+.cursor-aura{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:90;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle,rgba(103,232,249,.13) 0%,rgba(126,154,255,.075) 34%,rgba(103,232,249,0) 72%);
+  filter:blur(8px);
+  transform:translate3d(-1000px,-1000px,0);
+  will-change:transform,opacity;
+  transition:opacity .22s ease;
+  mix-blend-mode:screen;
+}
+.cursor-aura.is-active{opacity:.9}
+a,button,[role="button"]{transition-property:color,background-color,border-color,box-shadow,transform}
+button:hover:not(:disabled),[role="button"]:hover{filter:brightness(1.04)}
+@media(hover:none),(pointer:coarse){.cursor-aura{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .cursor-aura{display:none!important}
+  a,button,[role="button"]{transition:none!important}
+}
