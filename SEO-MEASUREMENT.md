@@ -26,7 +26,7 @@ Adding keywords to these trackers can consume keyword-metric credits; therefore 
 
 Use the exact same query wording, country, language, device and signed-out/private browsing conditions each time. Record the date and the observed result URL/position. Search results vary by location, personalization and time; these observations are directional, not guaranteed rankings.
 
-The profile location remains Mumbai, Maharashtra, India. The portfolio may target remote hiring searches internationally and clearly state that the candidate is open to relocation, but must not imply residence, local employment history or a local office in other countries or cities.
+The profile location is India only. The candidate is seeking worldwide remote work only and is not open to relocation or office-based roles. International countries may be described as target remote hiring markets, never as current residence, local employment history or local offices.
 
 | Group | Example query | Intended landing page |
 |---|---|---|
