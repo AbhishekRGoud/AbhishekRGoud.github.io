@@ -1,0 +1,28 @@
+/* Portfolio refresh — shared visual layer for recruiter and product audiences. */
+:root{--refresh-line:rgba(147,173,205,.2);--refresh-cyan:#67e8f9}
+html{scroll-behavior:smooth}body{overflow-x:hidden}
+.site-header .nav{gap:clamp(11px,1.8vw,25px)}.site-header .nav a{font-size:10px;letter-spacing:.07em}
+.site-header .nav a:focus-visible,.btn:focus-visible,.audience-card:focus-visible,.contact-page-primary:focus-visible,.contact-page-secondary:focus-visible{outline:2px solid var(--refresh-cyan);outline-offset:4px}
+.hero-copy{max-width:760px}.hero h1{max-width:760px;text-wrap:balance}.hero-subtitle{max-width:64ch;line-height:1.9}.hero-actions{align-items:center;flex-wrap:wrap}.hero-actions .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.audience-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:0;padding-bottom:38px}
+.audience-card{position:relative;display:flex;min-height:190px;flex-direction:column;gap:12px;padding:25px 27px;border:1px solid var(--refresh-line);border-radius:12px;background:linear-gradient(145deg,rgba(22,39,60,.92),rgba(9,16,27,.96));color:#edf5ff;text-decoration:none;overflow:hidden;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.audience-card:before{content:"";position:absolute;width:180px;height:180px;right:-90px;top:-100px;border-radius:50%;background:var(--refresh-cyan);filter:blur(65px);opacity:.08;transition:opacity .28s}
+.audience-card:hover{transform:translateY(-5px);border-color:#67e8f98a;box-shadow:0 20px 48px #0005}.audience-card:hover:before{opacity:.2}
+.audience-kicker,.contact-page-kicker,.contact-page-number{color:var(--refresh-cyan);font:9px/1.6 'DM Mono',monospace;letter-spacing:.12em}
+.audience-card strong{font:600 clamp(20px,2.4vw,28px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.audience-card>span:not(.audience-kicker){max-width:48ch;color:#aebdd0;font-size:12px;line-height:1.8}.audience-card>b{margin-top:auto;color:var(--refresh-cyan);font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.contact-cta-note{max-width:100%;line-height:1.8}.project{position:relative}
+.project .tag{display:inline-flex;align-items:center;margin:4px 5px 4px 0;padding:6px 10px;border:1px solid var(--refresh-line);border-radius:999px;background:#ffffff06;color:#d9e7f7;font:9px 'DM Mono',monospace;letter-spacing:.025em}
+.contact-page{min-height:calc(100vh - 190px);display:flex;align-items:center;padding-top:70px;padding-bottom:85px}.contact-page-hero{width:100%;max-width:980px;margin:0 auto}
+.contact-page-kicker{margin:0 0 18px}.contact-page-hero h1{font:600 clamp(42px,7vw,82px)/.99 'Space Grotesk',sans-serif;letter-spacing:-.065em;margin:0 0 22px;color:#f2f6fb}.contact-page-hero h1 em{font-style:normal;color:var(--refresh-cyan)}
+.contact-page-lead{max-width:720px;color:#aebdd0;font-size:16px;line-height:1.9;margin:0 0 34px}.contact-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-page-card{padding:24px;border:1px solid var(--refresh-line);border-radius:12px;background:linear-gradient(145deg,#142238,#0b121e)}
+.contact-page-card h2{font:600 21px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:#f0f5fb;margin:13px 0 10px}.contact-page-card p{color:#aebdd0;font-size:12px;line-height:1.85;margin:0}
+.contact-page-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:26px}
+.contact-page-primary,.contact-page-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 19px;border-radius:7px;text-decoration:none;font:700 9px 'DM Mono',monospace;letter-spacing:.1em;transition:transform .2s,border-color .2s,background .2s}
+.contact-page-primary{background:var(--refresh-cyan);color:#07111c;border:1px solid var(--refresh-cyan)}.contact-page-secondary{border:1px solid var(--refresh-line);color:#e4edf7}
+.contact-page-primary:hover,.contact-page-secondary:hover{transform:translateY(-3px)}.contact-page-secondary:hover{border-color:var(--refresh-cyan)}
+.contact-page-note{max-width:760px;color:#8294aa;font:9px/1.8 'DM Mono',monospace;margin-top:22px}
+@media(max-width:850px){.site-header .nav{gap:18px}.site-header .nav a{font-size:11px}}
+@media(max-width:650px){.audience-paths,.contact-page-grid{grid-template-columns:1fr}.audience-paths{padding-bottom:20px}.audience-card{min-height:170px;padding:22px}.contact-page{min-height:auto;padding-top:58px;padding-bottom:65px}.contact-page-hero h1{font-size:clamp(42px,12vw,62px)}.contact-page-lead{font-size:14px}.contact-page-card{padding:20px}.hero-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.audience-card,.contact-page-primary,.contact-page-secondary{transition:none}.audience-card:hover,.contact-page-primary:hover,.contact-page-secondary:hover{transform:none}}

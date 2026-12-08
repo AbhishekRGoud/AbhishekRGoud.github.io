@@ -1,5 +1,78 @@
 /* Shared responsive navigation for standalone portfolio pages. */
 (() => {
+  const GTM_ID = "GTM-5WB2D6PC";
+  window.dataLayer = window.dataLayer || [];
+  const gtmAlreadyStarted = window.dataLayer.some(item => item && item.event === "gtm.js");
+  if (!gtmAlreadyStarted && !document.getElementById("portfolio-gtm-loader")) {
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const script = document.createElement("script");
+    script.id = "portfolio-gtm-loader";
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID);
+    const firstScript = document.getElementsByTagName("script")[0];
+    if (firstScript && firstScript.parentNode) firstScript.parentNode.insertBefore(script, firstScript);
+    else document.head.appendChild(script);
+  }
+})();
+
+/* Privacy-conscious portfolio events for the existing GTM container.
+   Never send form values, email addresses, phone numbers, filenames or query strings. */
+(() => {
+  const pushEvent = (name, fields = {}) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, ...fields });
+  };
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest && event.target.closest("a[href]");
+    if (!link) return;
+
+    let destination;
+    try { destination = new URL(link.href, window.location.href); }
+    catch (_) { return; }
+
+    const path = destination.pathname;
+    const text = (link.textContent || link.getAttribute("aria-label") || "link").replace(/\\s+/g, " ").trim().slice(0, 80);
+    const location = link.closest("header") ? "header" : link.closest("footer") ? "footer" : link.closest("section")?.id || "content";
+    const common = { cta_label: text, cta_location: location, page_path: window.location.pathname };
+
+    if (path === "/contact/" || destination.searchParams.get("contact") === "1") {
+      pushEvent("portfolio_contact_cta_click", common);
+    } else if (path === "/resume.html") {
+      pushEvent("portfolio_resume_click", common);
+    } else if (path === "/projects/") {
+      pushEvent("portfolio_projects_click", common);
+    } else if (destination.hostname === "www.linkedin.com" && destination.pathname.startsWith("/in/")) {
+      pushEvent("portfolio_linkedin_click", common);
+    } else if (destination.hostname === "github.com" && destination.pathname.toLowerCase().startsWith("/abhishekrgoud")) {
+      pushEvent("portfolio_github_click", common);
+    }
+  }, { passive: true });
+
+  const contactModal = document.getElementById("contactModal");
+  if (contactModal && "MutationObserver" in window) {
+    let modalWasOpen = false;
+    new MutationObserver(() => {
+      const isOpen = contactModal.classList.contains("open");
+      if (isOpen && !modalWasOpen) pushEvent("portfolio_contact_modal_open", { page_path: window.location.pathname });
+      modalWasOpen = isOpen;
+    }).observe(contactModal, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  const contactSuccess = document.getElementById("contactSuccess");
+  if (contactSuccess && "MutationObserver" in window) {
+    let successTracked = false;
+    new MutationObserver(() => {
+      if (!successTracked && !contactSuccess.hidden) {
+        successTracked = true;
+        pushEvent("portfolio_contact_submit_success", { form_type: "portfolio_contact", page_path: window.location.pathname });
+      }
+    }).observe(contactSuccess, { attributes: true, attributeFilter: ["hidden"] });
+  }
+})();
+
+/* Shared responsive navigation for standalone portfolio pages. */
+(() => {
   const toggle = document.querySelector("[data-site-menu-toggle]");
   const nav = document.getElementById("nav");
   if (!toggle || !nav || toggle.dataset.bound === "true") return;
