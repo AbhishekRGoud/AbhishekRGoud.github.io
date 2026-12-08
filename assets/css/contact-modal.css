@@ -149,3 +149,12 @@ body.modal-open{overflow:hidden}
   .contact-modal .modal-dialog h2,
   #contactModal .modal-dialog h2{padding-right:46px!important}
 }
+
+
+/* Enforce dark glyph rendering on gradient CTA across Chromium/WebKit browsers. */
+.contact-modal .modal-dialog .form-submit > button.modal-submit.btn.btn-primary,
+#contactModal .modal-dialog .form-submit > button.modal-submit.btn.btn-primary{
+  color:#07111c!important;
+  -webkit-text-fill-color:#07111c!important;
+  text-shadow:none!important;
+}
