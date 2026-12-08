@@ -198,3 +198,16 @@
   .contact-modal .modal-dialog h2,
   #contactModal .modal-dialog h2{padding-right:46px!important}
 }
+
+
+/* Make the homepage modal close control visibly outlined against the dark panel. */
+#contactModal .modal-dialog > button.modal-close{
+  border:1.5px solid rgba(103,232,249,.72)!important;
+  background:rgba(103,232,249,.09)!important;
+  box-shadow:0 0 0 3px rgba(103,232,249,.09),0 5px 18px rgba(0,0,0,.28)!important;
+}
+#contactModal .modal-dialog > button.modal-close:hover{
+  border-color:#67e8f9!important;
+  background:rgba(103,232,249,.18)!important;
+  box-shadow:0 0 0 4px rgba(103,232,249,.13),0 7px 22px rgba(0,0,0,.3)!important;
+}
