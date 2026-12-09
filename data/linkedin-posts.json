@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T08:07:00+05:30",
+  "updatedAt": "2026-12-09T08:02:00+05:30",
   "posts": [
+    {
+      "id": "https://www.linkedin.com/feed/update/urn:li:activity:7536256704708169728/",
+      "title": "Composite PostgreSQL indexes: matching indexes to query patterns",
+      "date": "2026-12-09",
+      "excerpt": "A composite B-tree index should reflect how a query filters and sorts data. This post explains column order, EXPLAIN ANALYZE, and the read-performance versus write-maintenance trade-off.",
+      "content": "A database index can exist, and a query can still be slower than expected.\n\nOne reason is that the index doesn't match the way the application actually queries the data.\n\nConsider a common marketplace-style query:\n\nSELECT *\nFROM bookings\nWHERE tenant_id = 42\n  AND status = 'confirmed'\nORDER BY created_at DESC\nLIMIT 20;\n\nA possible PostgreSQL index for this access pattern is:\n\nCREATE INDEX idx_bookings_tenant_status_created\nON bookings (tenant_id, status, created_at DESC);\n\nWhy this order?\n\nThe query filters by tenant_id and status, then orders the matching records by created_at.\n\nA composite B-tree index can help PostgreSQL locate the matching records and retrieve them in the required order without necessarily performing a separate sort.\n\nBut there is an important trade-off.\n\nAdding more indexes isn't automatically better.\n\nEvery additional index requires storage and adds maintenance work when records are inserted, updated, or deleted.\n\nI prefer evaluating indexes against actual query patterns rather than creating one for every individual column.\n\nA useful workflow is:\n\n- Identify frequently executed queries.\n- Check their filtering and sorting conditions.\n- Inspect the execution plan using EXPLAIN ANALYZE.\n- Evaluate whether the proposed index improves the actual workload.\n- Consider the additional write and storage cost.\n\nDatabase optimization isn't about having the maximum number of indexes.\n\nIt's about having the right indexes for the queries your application actually runs.\n\n#PostgreSQL #DatabaseDesign #BackendDevelopment",
+      "tags": [
+        "PostgreSQL",
+        "Database Design",
+        "Backend Development"
+      ],
+      "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7536256704708169728/",
+      "readTime": "2 MIN READ"
+    },
     {
       "id": "https://www.linkedin.com/posts/abhishek-goud-636404135_laravel-backenddevelopment-apiarchitecture-share-7535895725109374976-B9MI/",
       "title": "Idempotency keys: making API retries safe",
