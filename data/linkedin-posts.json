@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T08:02:00+05:30",
+  "updatedAt": "2026-12-10T08:01:00+05:30",
   "posts": [
+    {
+      "id": "https://www.linkedin.com/feed/update/urn:li:activity:7536618844560265216/",
+      "title": "Cache invalidation: keeping Laravel data consistent",
+      "date": "2026-12-10",
+      "excerpt": "Caching can reduce repeated database reads, but stale values create a consistency problem. This post compares TTL-based expiration with explicit invalidation and explains transaction-aware cache updates.",
+      "content": "One of the tricky parts of caching isn't storing data. It's knowing when that data is no longer valid.\n\nConsider a marketplace API that returns a service's pricing and availability.\n\nInstead of querying the database every time, the application might cache the response:\n\n```php\n$key = \"service:{$tenantId}:{$serviceId}\";\n\n$service = Cache::remember(\n    $key,\n    now()->addMinutes(10),\n    fn () => Service::where('tenant_id', $tenantId)\n        ->findOrFail($serviceId)\n);\n```\n\nThis reduces repeated database reads, but introduces another responsibility.\n\nWhat happens when the service price changes?\n\nThe database now contains the latest value, while the cache may still contain the previous one.\n\nThere are two common approaches:\n\n1. Time-based expiration\n\nLet the cache entry expire after a defined period.\n\nThis is simple, but stale data can remain available until the TTL expires.\n\n2. Explicit invalidation\n\nWhen an operation changes the underlying data, invalidate the corresponding cache entry.\n\nFor example:\n\n```php\nDB::transaction(function () use ($service, $newPrice) {\n    $service->update([\n        'price' => $newPrice,\n    ]);\n});\n\nCache::forget(\n    \"service:{$tenantId}:{$service->id}\"\n);\n```\n\nThe important consideration is that cache invalidation should happen after the database transaction commits successfully.\n\nOtherwise, a failed transaction could leave the application with unnecessary cache changes.\n\nFor more complex workflows, especially when multiple processes update the same data, cache invalidation needs a carefully defined strategy.\n\nMy general approach to caching is to treat Redis as an optimization layer, not the source of truth for critical business data.\n\nA faster response is useful. A fast response containing an incorrect price or availability is not.\n\n#Laravel #Redis #BackendDevelopment",
+      "tags": [
+        "Laravel",
+        "Redis",
+        "Backend Development"
+      ],
+      "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7536618844560265216/",
+      "readTime": "2 MIN READ"
+    },
     {
       "id": "https://www.linkedin.com/feed/update/urn:li:activity:7536256704708169728/",
       "title": "Composite PostgreSQL indexes: matching indexes to query patterns",
