@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T09:32:00+05:30",
+  "updatedAt": "2026-12-13T10:37:00+05:30",
   "posts": [
+    {
+      "id": "https://www.linkedin.com/feed/update/urn:li:activity:7537745176451145728/",
+      "title": "Evaluating retrieval quality in RAG systems",
+      "date": "2026-12-13",
+      "excerpt": "A convincing RAG answer can still rely on irrelevant context. This post explains why retrieval should be evaluated separately using a small labelled dataset, Recall@K, and Mean Reciprocal Rank.",
+      "content": "A RAG answer can sound convincing and still be based on the wrong documents.\n\nThat's why retrieval quality deserves its own evaluation, separate from the quality of the generated answer.\n\nImagine a developer asking a knowledge assistant:\n\n\"Where is the booking cancellation deadline configured?\"\n\nThe system retrieves five document chunks. The answer may be well written, but if none of those chunks contains the actual configuration, a better language model won't solve the underlying problem.\n\nI'd approach this by creating a small evaluation dataset:\n\n- A set of representative questions.\n- The documents or chunks expected to be relevant for each question.\n- The actual results returned by the retriever.\n- A way to compare expected results with retrieved results.\n\nTwo useful metrics to understand are:\n\nRecall@K: How many of the relevant documents appeared within the first K results?\n\nMean Reciprocal Rank (MRR): How highly ranked was the first relevant result, averaged across queries?\n\nThey measure different things. Recall helps identify missing relevant context; MRR helps assess whether useful context appears near the top.\n\nThis also makes it easier to compare retrieval changes without relying only on a few manually inspected answers.\n\nI'm exploring these evaluation approaches as part of my RAG learning journey.\n\nFor me, the important principle is simple: measure whether the system retrieves the right context before trying to improve what the model generates from it.\n\n#RAG #AIEngineering #BackendDevelopment",
+      "tags": [
+        "RAG",
+        "AI Engineering",
+        "Backend Development"
+      ],
+      "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7537745176451145728/",
+      "readTime": "2 MIN READ"
+    },
     {
       "id": "https://www.linkedin.com/feed/update/urn:li:activity:7537004260857798656/",
       "title": "Testing business state, not just HTTP responses",
