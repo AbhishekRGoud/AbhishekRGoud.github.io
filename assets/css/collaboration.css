@@ -32,3 +32,18 @@
 @media(max-width:850px){.collaboration-card{grid-template-columns:1fr}.collaboration-person{padding:27px 23px}.collaboration-title{min-height:0}.collaboration-description{min-height:0}.collaboration-bridge{min-height:68px;flex-direction:row;border-inline:0;border-block:1px solid var(--line)}.collaboration-bridge i{width:36px;height:36px;font-size:19px}.collaboration-workflow{grid-template-columns:1fr 18px 1fr;row-gap:16px}.collaboration-workflow>div:nth-of-type(3){grid-column:1}.collaboration-workflow>i:nth-of-type(2){display:none}}
 @media(max-width:620px){.collaboration-section{padding:82px 0}.collaboration-heading{display:block;margin-bottom:31px}.collaboration-stamp{width:max-content;margin-top:22px}.collaboration-card{grid-template-columns:1fr}.collaboration-person{padding:26px 23px}.collaboration-avatar{width:54px;height:54px;margin:20px 0 15px}.collaboration-description{min-height:0}.collaboration-bridge{min-height:74px;flex-direction:row;border-inline:0;border-block:1px solid var(--line)}.collaboration-bridge i{width:36px;height:36px;font-size:19px}.collaboration-workflow{grid-template-columns:1fr 18px 1fr;padding:17px 13px;gap:13px 8px}.collaboration-workflow span{font-size:9px}.collaboration-workflow>i:nth-of-type(2){display:none}}
 @media(prefers-reduced-motion:reduce){.collaboration-person>a{transition:none}}
+
+
+/* Four-person collaboration team */
+.collaboration-team{grid-template-columns:repeat(2,minmax(0,1fr))}
+.collaboration-team .collaboration-bridge{display:none}
+.collaboration-team .collaboration-person{padding:34px 36px 38px;border-bottom:1px solid var(--line)}
+.collaboration-team .collaboration-person:nth-of-type(odd){border-right:1px solid var(--line)}
+.collaboration-team .collaboration-person:nth-last-child(-n+2){border-bottom:0}
+.collaboration-backend-partner{background:radial-gradient(ellipse at 0 0,rgba(103,232,249,.075),transparent 56%)}
+.collaboration-backend-partner .collaboration-avatar{border-color:rgba(103,232,249,.55);background:linear-gradient(145deg,#1b3c4b,#111a2a)}
+@media(max-width:850px){
+ .collaboration-team{grid-template-columns:1fr}
+ .collaboration-team .collaboration-person{padding:27px 23px;border-right:0!important;border-bottom:1px solid var(--line)!important}
+ .collaboration-team .collaboration-person:last-child{border-bottom:0!important}
+}
