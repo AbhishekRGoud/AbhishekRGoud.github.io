@@ -47,3 +47,63 @@
  .collaboration-team .collaboration-person{padding:27px 23px;border-right:0!important;border-bottom:1px solid var(--line)!important}
  .collaboration-team .collaboration-person:last-child{border-bottom:0!important}
 }
+
+
+/* Scrollable, animated collaboration team panel */
+.collaboration-team{
+  --team-panel-height:min(720px,76vh);
+  max-height:var(--team-panel-height);
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+  scroll-padding:12px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(103,232,249,.55) rgba(7,13,23,.7);
+  outline:none;
+}
+.collaboration-team:focus-visible{outline:2px solid rgba(103,232,249,.7);outline-offset:4px}
+.collaboration-team::-webkit-scrollbar{width:9px}
+.collaboration-team::-webkit-scrollbar-track{background:rgba(7,13,23,.72);border-left:1px solid var(--line)}
+.collaboration-team::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,rgba(103,232,249,.72),rgba(103,232,249,.28));
+  border:2px solid #0b1420;border-radius:20px;
+}
+.collaboration-team .collaboration-person{
+  min-height:350px;
+  scroll-snap-align:start;
+  animation:collaborationCardEnter .72s cubic-bezier(.2,.75,.25,1) both;
+  transition:background .28s ease,box-shadow .28s ease,transform .28s ease;
+}
+.collaboration-team .collaboration-person:nth-child(1){animation-delay:.04s}
+.collaboration-team .collaboration-person:nth-child(2){animation-delay:.13s}
+.collaboration-team .collaboration-person:nth-child(3){animation-delay:.22s}
+.collaboration-team .collaboration-person:nth-child(4){animation-delay:.31s}
+.collaboration-team .collaboration-person:hover{
+  background-color:rgba(103,232,249,.035);
+  box-shadow:inset 0 0 0 1px rgba(103,232,249,.13);
+}
+.collaboration-team .collaboration-avatar{transition:transform .3s ease,box-shadow .3s ease}
+.collaboration-team .collaboration-person:hover .collaboration-avatar{
+  transform:translateY(-4px) rotate(-3deg);
+  box-shadow:0 16px 36px rgba(0,0,0,.34),0 0 24px rgba(103,232,249,.12);
+}
+.collaboration-team .collaboration-person>a{transition:gap .22s ease,color .22s ease,border-color .22s ease}
+.collaboration-team .collaboration-person>a:hover{gap:14px;color:#d5fbff}
+@keyframes collaborationCardEnter{
+  from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media(max-width:850px){
+  .collaboration-team{--team-panel-height:min(680px,72vh)}
+  .collaboration-team .collaboration-person{min-height:310px}
+}
+@media(max-width:620px){
+  .collaboration-team{--team-panel-height:68vh}
+  .collaboration-team .collaboration-person{min-height:290px;padding:26px 23px}
+}
+@media(prefers-reduced-motion:reduce){
+  .collaboration-team{scroll-behavior:auto}
+  .collaboration-team .collaboration-person{animation:none;transition:none}
+  .collaboration-team .collaboration-avatar{transition:none}
+}
