@@ -157,7 +157,7 @@
    <div><h2 id="collaboration-title">Built together.<br><em>Tested with intent.</em></h2><p>Good products need more than clean code. They need backend engineering, thoughtful React interfaces and independent quality checks working together throughout delivery.</p></div>
    <div class="collaboration-stamp" aria-hidden="true"><span>DESIGN</span><b>×</b><span>BUILD</span><b>×</b><span>VERIFY</span></div>
   </div>
-  <div class="collaboration-card collaboration-team reveal" role="region" aria-label="Collaborative engineering team profiles" tabindex="0">
+  <div class="collaboration-team-viewport reveal" role="region" aria-label="Collaborative engineering team carousel" tabindex="0"><div class="collaboration-team-track">
    <div class="collaboration-person collaboration-developer">
     <div class="collaboration-role">01 / BACKEND ENGINEERING</div><div class="collaboration-avatar">AG</div>
     <h3>Abhishek Goud</h3><p class="collaboration-title">Senior Laravel Developer · Backend Engineer</p>
@@ -184,7 +184,7 @@
     <p class="collaboration-description">Test planning, functional and regression coverage, API validation, defect reporting and automation-focused quality checks.</p>
     <a href="https://sagarkhandekar012-cmyk.github.io/sagarkhandekar/" target="_blank" rel="noopener noreferrer">VIEW QA PORTFOLIO ↗</a>
    </div>
-  </div>
+  </div></div>
   <div class="collaboration-workflow reveal" aria-label="Collaborative project workflow">
    <div><b>01</b><span>Understand requirements</span></div><i>→</i>
    <div><b>02</b><span>Design &amp; build</span></div><i>→</i>
@@ -226,5 +226,22 @@
 </div>
 <script src="/assets/js/home.js?v=1" defer></script>
 <script src="/assets/site-shell.js?v=4" defer></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const track = document.querySelector('.collaboration-team-track');
+  if (!track || track.dataset.loopReady === 'true') return;
+  Array.from(track.children).forEach(function (card) {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(function (element) {
+      element.setAttribute('tabindex', '-1');
+    });
+    track.appendChild(clone);
+  });
+  track.dataset.loopReady = 'true';
+});
+</script>
+
 </body>
 </html>
