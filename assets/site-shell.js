@@ -168,3 +168,26 @@
     );
   }, { passive: true });
 })();
+
+
+/* Accessible, persistent light/dark theme control shared by portfolio headers. */
+(() => {
+  const button = document.querySelector("[data-theme-toggle]");
+  if (!button) return;
+
+  const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = (theme) => {
+    const next = theme === "light" ? "light" : "dark";
+    root.dataset.theme = next;
+    button.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    button.setAttribute("title", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    if (themeMeta) themeMeta.setAttribute("content", next === "light" ? "#f4f7fb" : "#080b12");
+    try { localStorage.setItem("portfolio-theme", next); } catch (_) {}
+  };
+
+  applyTheme(root.dataset.theme || "dark");
+  button.addEventListener("click", () => {
+    applyTheme(root.dataset.theme === "light" ? "dark" : "light");
+  });
+})();

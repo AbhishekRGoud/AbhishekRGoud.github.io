@@ -80,3 +80,129 @@ button:hover:not(:disabled),[role="button"]:hover{filter:brightness(1.04)}
   .cursor-aura{display:none!important}
   a,button,[role="button"]{transition:none!important}
 }
+
+
+/* Header theme switch */
+.site-header .theme-toggle{
+  flex:0 0 38px!important;display:grid!important;place-items:center!important;
+  width:38px!important;height:38px!important;margin-left:clamp(8px,1.2vw,18px)!important;
+  padding:0!important;border:1px solid rgba(169,190,218,.22)!important;
+  border-radius:9px!important;background:rgba(255,255,255,.035)!important;
+  color:#dceafa!important;cursor:pointer!important;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease!important;
+}
+.site-header .theme-toggle:hover{
+  border-color:#67e8f9!important;background:rgba(103,232,249,.1)!important;
+  color:#67e8f9!important;transform:translateY(-1px)!important;
+}
+.site-header .theme-toggle:focus-visible{outline:2px solid #67e8f9!important;outline-offset:4px!important}
+.site-header .theme-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site-header .theme-icon-moon{display:none}
+html[data-theme="light"] .site-header .theme-toggle{color:#34445b!important;border-color:rgba(51,65,85,.22)!important;background:rgba(15,23,42,.045)!important}
+html[data-theme="light"] .site-header .theme-toggle:hover{color:#087f9a!important;border-color:#0891b2!important;background:rgba(8,145,178,.09)!important}
+html[data-theme="light"] .site-header .theme-icon-sun{display:none}
+html[data-theme="light"] .site-header .theme-icon-moon{display:block}
+@media(max-width:760px){
+ .site-header .theme-toggle{margin-left:auto!important;width:36px!important;height:36px!important;flex-basis:36px!important}
+ .site-header .menu-toggle{order:3!important}
+}
+
+/* Light palette: preserve the portfolio layout while making text and surfaces readable. */
+html[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f4f7fb;--panel:#ffffff;--panel2:#edf2f8;
+ --ink:#172337;--muted:#53647a;--soft:#718096;
+ --line:rgba(51,65,85,.16);--cyan:#087f9a;--blue:#5368c8;--lime:#4d7c0f;
+}
+html[data-theme="light"] body{background:#f4f7fb!important;color:#172337!important}
+html[data-theme="light"] #ambient{background:radial-gradient(ellipse at 78% 12%,rgba(99,116,220,.11),transparent 35%),radial-gradient(ellipse at 8% 65%,rgba(8,145,178,.08),transparent 30%),#f4f7fb!important}
+html[data-theme="light"] .site-header{background:rgba(248,250,252,.94)!important;border-bottom-color:rgba(51,65,85,.15)!important}
+html[data-theme="light"] .site-header .brand,
+html[data-theme="light"] .site-header .brand-name{color:#172337!important}
+html[data-theme="light"] .site-header .brand-name small{color:#64748b!important}
+html[data-theme="light"] .site-header .nav,
+html[data-theme="light"] .site-header .nav a{color:#42536a!important}
+html[data-theme="light"] .site-header .nav a:hover{color:#087f9a!important}
+html[data-theme="light"] .site-header .nav a.nav-cta{color:#087f9a!important;border-color:rgba(8,127,154,.35)!important}
+html[data-theme="light"] .site-header .menu-toggle{color:#26364c!important;border-color:rgba(51,65,85,.22)!important}
+html[data-theme="light"] .site-header .nav{background:#f8fafc!important}
+html[data-theme="light"] .hero h1,
+html[data-theme="light"] .section h2,
+html[data-theme="light"] .section-head h2,
+html[data-theme="light"] .collaboration-heading h2,
+html[data-theme="light"] .collaboration-profile h3{color:#172337!important}
+html[data-theme="light"] .hero-subtitle,
+html[data-theme="light"] .section-intro,
+html[data-theme="light"] .about-copy,
+html[data-theme="light"] .collaboration-heading p{color:#53647a!important}
+html[data-theme="light"] .audience-card,
+html[data-theme="light"] .expertise-card,
+html[data-theme="light"] .case-card,
+html[data-theme="light"] .process,
+html[data-theme="light"] .resume-panel,
+html[data-theme="light"] .repo-card,
+html[data-theme="light"] .blog-card,
+html[data-theme="light"] .collaboration-profile,
+html[data-theme="light"] .collaboration-sdlc,
+html[data-theme="light"] .collaboration-sdlc-step{
+  background:linear-gradient(145deg,#fff,#edf2f8)!important;
+  border-color:rgba(51,65,85,.15)!important;
+  color:#172337!important;
+  box-shadow:0 14px 38px rgba(30,41,59,.07)!important;
+}
+html[data-theme="light"] .collaboration-section,
+html[data-theme="light"] .expertise-section,
+html[data-theme="light"] .github-section,
+html[data-theme="light"] .blog-section{
+  background:linear-gradient(180deg,#f1f5f9,#eaf0f7 55%,#f8fafc)!important;
+  border-color:rgba(51,65,85,.12)!important;
+}
+html[data-theme="light"] .collaboration-profile h3,
+html[data-theme="light"] .collaboration-sdlc-heading h3,
+html[data-theme="light"] .collaboration-sdlc-step b,
+html[data-theme="light"] .expertise-card h3,
+html[data-theme="light"] .case-card h3,
+html[data-theme="light"] .process h3,
+html[data-theme="light"] .resume-side h3,
+html[data-theme="light"] .resume-highlight b,
+html[data-theme="light"] .blog-card h3{color:#172337!important}
+html[data-theme="light"] .collaboration-profile .collaboration-title,
+html[data-theme="light"] .collaboration-profile .collaboration-description,
+html[data-theme="light"] .collaboration-sdlc-heading p,
+html[data-theme="light"] .collaboration-sdlc-step small,
+html[data-theme="light"] .collaboration-note,
+html[data-theme="light"] .collaboration-skill-list span{color:#53647a!important}
+html[data-theme="light"] .collaboration-skill-list span,
+html[data-theme="light"] .collaboration-sdlc-step{background:#f8fafc!important;border-color:rgba(51,65,85,.14)!important}
+html[data-theme="light"] .collaboration-sdlc-step em{color:#087f9a!important}
+html[data-theme="light"] .collaboration-sdlc-number{color:#087f9a!important;border-color:rgba(8,127,154,.35)!important}
+html[data-theme="light"] .collaboration-stamp,
+html[data-theme="light"] .collaboration-feedback{color:#53647a!important}
+html[data-theme="light"] .collaboration-stamp{background:#fff!important}
+html[data-theme="light"] .contact-panel{
+  background:radial-gradient(ellipse at 85% 0%,rgba(113,138,255,.14),transparent 43%),linear-gradient(130deg,#e8eef8,#f8fafc 65%)!important;
+  border-color:rgba(83,104,200,.25)!important;
+}
+html[data-theme="light"] .contact-panel h2,
+html[data-theme="light"] .contact-cta-note{color:#172337!important}
+html[data-theme="light"] .contact-panel p{color:#53647a!important}
+html[data-theme="light"] .footer-inner,
+html[data-theme="light"] .footer-inner a{color:#53647a!important}
+html[data-theme="light"] .marquee{background:#e8eef6!important;border-color:rgba(51,65,85,.14)!important}
+html[data-theme="light"] .marquee-track{color:#53647a!important}
+html[data-theme="light"] .contact-modal .modal-dialog{
+  background:linear-gradient(145deg,#fff,#edf2f8)!important;color:#172337!important;
+}
+html[data-theme="light"] .contact-modal .modal-dialog h2,
+html[data-theme="light"] .contact-modal .modal-dialog h3{color:#172337!important}
+html[data-theme="light"] .contact-modal .modal-intro,
+html[data-theme="light"] .contact-modal .form-status{color:#53647a!important}
+html[data-theme="light"] .contact-modal .form-field label{color:#42536a!important}
+html[data-theme="light"] .contact-modal .form-field input,
+html[data-theme="light"] .contact-modal .form-field textarea,
+html[data-theme="light"] .contact-modal .form-field select{background:#f8fafc!important;color:#172337!important;border-color:rgba(51,65,85,.2)!important}
+html[data-theme="light"] .contact-modal .modal-close{color:#172337!important}
+html[data-theme="light"] .cursor-aura{mix-blend-mode:multiply}
+@media(max-width:760px){
+ html[data-theme="light"] .site-header .nav{background:#f8fafc!important}
+}
