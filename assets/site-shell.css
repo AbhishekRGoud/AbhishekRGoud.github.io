@@ -206,3 +206,67 @@ html[data-theme="light"] .cursor-aura{mix-blend-mode:multiply}
 @media(max-width:760px){
  html[data-theme="light"] .site-header .nav{background:#f8fafc!important}
 }
+
+
+/* 2027-01 shared header and navigation alignment fix */
+.site-header{
+  box-sizing:border-box!important;position:sticky!important;top:0!important;z-index:1000!important;
+  width:100%!important;height:68px!important;min-height:68px!important;padding:0 24px!important;
+  margin:0!important;flex:0 0 68px!important;isolation:isolate!important;
+}
+.site-header .header-inner{
+  box-sizing:border-box!important;width:min(1190px,100%)!important;max-width:1190px!important;
+  min-width:0!important;height:100%!important;margin:0 auto!important;display:flex!important;
+  align-items:center!important;justify-content:space-between!important;gap:clamp(12px,1.6vw,24px)!important;
+}
+.site-header .brand{min-width:0!important;flex:0 0 auto!important}
+.site-header .nav{
+  min-width:0!important;flex:1 1 auto!important;display:flex!important;align-items:center!important;
+  justify-content:flex-end!important;gap:clamp(10px,1.45vw,22px)!important;white-space:nowrap!important;
+}
+.site-header .nav a{flex:0 0 auto!important;white-space:nowrap!important;line-height:1.2!important}
+.site-header .nav a.nav-cta{
+  min-height:38px!important;padding:8px 12px!important;margin-left:2px!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;gap:6px!important;line-height:1!important;
+  letter-spacing:.04em!important;border-radius:6px!important;
+}
+.site-header .theme-toggle{
+  box-sizing:border-box!important;flex:0 0 36px!important;width:36px!important;height:36px!important;
+  margin:0 0 0 clamp(4px,1vw,12px)!important;
+}
+.site-header .menu-toggle{flex:0 0 auto!important}
+html{scroll-padding-top:84px!important}
+main section[id],main [id].section,main [id].hero,main article[id]{scroll-margin-top:84px!important}
+@media (min-width:761px) and (max-width:1100px){
+  .site-header{padding-inline:18px!important}
+  .site-header .header-inner{gap:10px!important}
+  .site-header .brand{gap:8px!important}
+  .site-header .brand-mark{width:34px!important;height:34px!important;flex-basis:34px!important}
+  .site-header .brand-name{font-size:10px!important;letter-spacing:.08em!important}
+  .site-header .nav{gap:clamp(7px,1vw,11px)!important}
+  .site-header .nav a{font-size:10px!important;letter-spacing:0!important}
+  .site-header .nav a.nav-cta{padding-inline:9px!important}
+  .site-header .theme-toggle{margin-left:4px!important}
+}
+@media(max-width:760px){
+  .site-header{height:64px!important;min-height:64px!important;flex-basis:64px!important;padding:0 16px!important}
+  .site-header .header-inner{gap:10px!important}
+  .site-header .brand-mark{width:36px!important;height:36px!important;flex-basis:36px!important}
+  .site-header .menu-toggle{display:block!important;order:3!important}
+  .site-header .theme-toggle{display:grid!important;order:2!important;margin-left:auto!important}
+  .site-header .nav{
+    display:none!important;position:absolute!important;top:calc(100% - 1px)!important;left:0!important;right:0!important;
+    width:100%!important;padding:18px 20px 22px!important;background:#0b111d!important;
+    border:1px solid rgba(169,190,218,.14)!important;border-top:0!important;box-shadow:0 18px 30px #0007!important;
+    flex-direction:column!important;align-items:stretch!important;gap:16px!important;
+  }
+  .site-header .nav.open{display:flex!important}
+  .site-header .nav a.nav-cta{width:100%!important;min-height:42px!important;margin:2px 0 0!important}
+  html{scroll-padding-top:76px!important}
+  main section[id],main [id].section,main [id].hero,main article[id]{scroll-margin-top:76px!important}
+}
+html[data-theme="light"] .site-header .nav a.nav-cta{
+  padding:8px 12px!important;background:rgba(8,127,154,.035)!important;
+  border-color:rgba(8,127,154,.35)!important;color:#087f9a!important;
+}
+html[data-theme="light"] .site-header .nav a.nav-cta:hover{background:rgba(8,127,154,.10)!important}
