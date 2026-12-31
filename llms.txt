@@ -18,6 +18,8 @@ Client application integration experience: React and Flutter.
 - LinkedIn: https://www.linkedin.com/in/abhishek-goud-636404135
 - GitHub: https://github.com/AbhishekRGoud
 
+- Laravel backend development services: https://abhishekrgoud.github.io/laravel-backend-development/
+
 ## Selected project case studies
 - Projects index: https://abhishekrgoud.github.io/projects/
 - AmozIt — multi-service marketplace: Laravel backend and API work across customer/provider mobile apps and administration interfaces; booking, cart, checkout, subscriptions, commissions, notifications, payment and third-party integrations.
