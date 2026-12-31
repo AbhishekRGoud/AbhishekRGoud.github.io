@@ -1,4 +1,45 @@
+# Public portfolio content is available for search and AI-assisted discovery.
 User-agent: *
+Allow: /
+
+# Google Search and Gemini discovery.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Bing Search and Microsoft Copilot discovery.
+User-agent: Bingbot
+Allow: /
+
+# ChatGPT search and user-requested retrieval.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Do not permit the separate model-training crawler.
+User-agent: GPTBot
+Disallow: /
+
+# Claude search and user-requested retrieval.
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Do not permit the separate model-training crawler.
+User-agent: ClaudeBot
+Disallow: /
+
+# Perplexity search and user-requested retrieval.
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://abhishekrgoud.github.io/sitemap.xml
