@@ -123,5 +123,5 @@
         const label=r.fork?"FORK / UPSTREAM":"PUBLIC REPOSITORY";
         return '<a class="repo-card" href="'+escapeHTML(r.html_url)+'" target="_blank" rel="noreferrer"><div class="repo-meta-top"><span>0'+(i+1)+' / '+label+'</span><span>↗</span></div><h3>'+escapeHTML(r.name.replace(/[-_]/g," "))+'</h3><p>'+escapeHTML(r.description||"Open this repository to explore its code, documentation, and history.")+'</p><div class="repo-labels"><span>'+escapeHTML(r.language||"Source")+'</span><span>Updated '+date+'</span></div><div class="repo-bottom"><span>INSPECT REPOSITORY</span><span>↗</span></div></a>';
       }).join("");
-    }).catch(()=>{status.textContent="GITHUB API TEMPORARILY UNAVAILABLE";grid.innerHTML='<div class="repo-empty">Repository data could not be loaded right now. <a href="https://github.com/AbhishekRGoud?tab=repositories">Visit GitHub directly ↗</a></div>';});
+    }).catch(()=>{status.textContent="GITHUB PROFILE";grid.innerHTML='<div class="repo-empty"><a href="https://github.com/AbhishekRGoud" target="_blank" rel="noopener noreferrer">Visit my GitHub profile ↗</a></div>';});
 })();
