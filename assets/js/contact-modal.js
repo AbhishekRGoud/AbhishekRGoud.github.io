@@ -14,6 +14,7 @@
     if (subjectInput) subjectInput.maxLength = 160 - prefixes[selected].length;
   };
   setType(new URLSearchParams(window.location.search).get("type"));
+  enquiryType?.addEventListener("change", () => setType(enquiryType.value));
   const turnstileContainer = document.getElementById("portfolioTurnstile");
   const submitButton = form?.querySelector('button[type="submit"]');
   const WORKER_CONTACT_URL = "https://abhishek-portfolio-contact.abhigoudtesting.workers.dev/api/contact";
