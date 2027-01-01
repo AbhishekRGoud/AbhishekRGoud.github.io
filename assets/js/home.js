@@ -62,6 +62,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if(status)status.textContent="Verifying and sending your enquiry…";
     try{
       const formData=new FormData(contactForm);
+      const selectedType=enquiryType?.value||"job";
+      const subject=(subjectInput?.value||"").trim();
+      formData.set("subject",(enquiryPrefixes[selectedType]||enquiryPrefixes.job)+subject);
       const phoneInput=document.getElementById("modal-phone");
       const countryCode=document.getElementById("phone-country")?.value||"+91";
       const enteredPhone=(phoneInput?.value||"").trim();
