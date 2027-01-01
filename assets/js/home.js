@@ -27,6 +27,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   const enquiryPrefixes={job:"[Job role] ",freelance:"[Freelance project] ",team:"[Full team project] "};
   const setEnquiryType=value=>{if(!enquiryType)return;enquiryType.value=Object.prototype.hasOwnProperty.call(enquiryPrefixes,value)?value:"job";if(subjectInput)subjectInput.maxLength=160-enquiryPrefixes[enquiryType.value].length;};
   const requestedType=new URLSearchParams(window.location.search).get("type");
+  enquiryType?.addEventListener("change",()=>setEnquiryType(enquiryType.value));
   setEnquiryType(requestedType);
   const turnstileContainer=document.getElementById("portfolioTurnstile");
   const WORKER_CONTACT_URL="https://abhishek-portfolio-contact.abhigoudtesting.workers.dev/api/contact";
