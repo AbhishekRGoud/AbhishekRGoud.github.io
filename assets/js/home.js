@@ -111,7 +111,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   fetch("https://api.github.com/users/AbhishekRGoud/repos?sort=updated&per_page=100",{headers:{Accept:"application/vnd.github+json"}})
     .then(response=>{if(!response.ok)throw new Error("GitHub API "+response.status);return response.json();})
     .then(repos=>{
-      const list=repos.filter(r=>!r.archived).sort((a,b)=>new Date(b.pushed_at||b.updated_at)-new Date(a.pushed_at||a.updated_at)).slice(0,6);
+      const list=repos.filter(r=>!r.archived&&!r.fork&&r.name.toLowerCase()!=="abhishekrgoud").sort((a,b)=>new Date(b.pushed_at||b.updated_at)-new Date(a.pushed_at||a.updated_at)).slice(0,6);
       status.textContent=list.length+" PUBLIC REPOSITORIES FOUND";
       if(!list.length){grid.innerHTML='<div class="repo-empty">No public repositories found.</div>';return;}
       grid.innerHTML=list.map((r,i)=>{
