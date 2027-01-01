@@ -229,3 +229,18 @@
 .marquee-track b{color:var(--cyan);font-weight:400;font-size:15px}
 @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none;transform:none}}
+
+
+/* Homepage restructure: compact skills and modal stacking on short viewports. */
+.compact-skills .compact-skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.compact-skills .expertise-card{padding:18px;min-height:0}
+.compact-skills .expertise-card .expertise-icon{display:none}
+.compact-skills .expertise-card h3{font-size:16px;margin:8px 0}
+.compact-skills .expertise-card p{font-size:11px;line-height:1.65}
+.compact-skills .expertise-tags{gap:6px}
+.compact-skills .expertise-tags span{font-size:9px;padding:5px 7px}
+@media(max-width:900px){.compact-skills .compact-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.compact-skills .compact-skills-grid{grid-template-columns:1fr}}
+#contactModal.contact-modal{z-index:2000!important;align-items:start!important;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:12px!important}
+#contactModal.contact-modal .modal-dialog{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0 auto!important}
+#contactModal.contact-modal .modal-dialog>.modal-close{position:sticky!important;top:0!important;float:right!important;margin:0 0 -42px auto!important;z-index:30!important}
