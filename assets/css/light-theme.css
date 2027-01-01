@@ -1,0 +1,200 @@
+/* Light theme contrast fixes. Loaded last. Dark mode is not affected. */
+
+html[data-theme="light"] {
+  --cyan: #0b6e86 !important;
+  --soft: #53647a !important;
+  --contact-bg: #f4f7fb;
+  --contact-panel: #ffffff;
+  --contact-panel-2: #edf2f8;
+  --contact-ink: #172337;
+  --contact-muted: #475569;
+  --contact-soft: #53647a;
+  --contact-line: rgba(51,65,85,.18);
+  --contact-cyan: #0b6e86;
+}
+
+/* Light cards */
+html[data-theme="light"] .timeline-card,
+html[data-theme="light"] .credential-card,
+html[data-theme="light"] .research-card,
+html[data-theme="light"] .education-card,
+html[data-theme="light"] .service-card,
+html[data-theme="light"] .skill-card,
+html[data-theme="light"] .hire-panel,
+html[data-theme="light"] .card,
+html[data-theme="light"] .project,
+html[data-theme="light"] .choice,
+html[data-theme="light"] .toolbar,
+html[data-theme="light"] article.article,
+html[data-theme="light"] .callout,
+html[data-theme="light"] .contact-page-card,
+html[data-theme="light"] .blog-toolbar,
+html[data-theme="light"] .github-toolbar,
+html[data-theme="light"] .availability {
+  background:linear-gradient(145deg,#fff,#edf2f8)!important;
+  border-color:rgba(51,65,85,.18)!important;
+  box-shadow:0 10px 26px rgba(15,23,42,.06)!important;
+}
+
+/* Headings */
+html[data-theme="light"] .contact-page-hero h1,
+html[data-theme="light"] .contact-page-card h2,
+html[data-theme="light"] .footer .brand-name,
+html[data-theme="light"] .timeline-card h3,
+html[data-theme="light"] .company-logo-text,
+html[data-theme="light"] .company-line h3,
+html[data-theme="light"] .education-card h3,
+html[data-theme="light"] .service-card h3,
+html[data-theme="light"] .skill-card h3,
+html[data-theme="light"] .hire-panel h2,
+html[data-theme="light"] .credential-card h3,
+html[data-theme="light"] .research-card h3,
+html[data-theme="light"] .card h3,
+html[data-theme="light"] .project h2,
+html[data-theme="light"] .project h3,
+html[data-theme="light"] .choice h2,
+html[data-theme="light"] article.article h2,
+html[data-theme="light"] .callout {
+  color:#172337!important;
+  -webkit-text-fill-color:#172337!important;
+}
+
+/* Body text */
+html[data-theme="light"] .lead,
+html[data-theme="light"] .contact-page-lead,
+html[data-theme="light"] .contact-page-card p,
+html[data-theme="light"] .audience-card>span:not(.audience-kicker),
+html[data-theme="light"] .timeline-card p,
+html[data-theme="light"] .timeline-card li,
+html[data-theme="light"] .timeline-card a,
+html[data-theme="light"] .timeline-card .org,
+html[data-theme="light"] .education-card p,
+html[data-theme="light"] .service-card p,
+html[data-theme="light"] .skill-card p,
+html[data-theme="light"] .hire-panel p,
+html[data-theme="light"] .credential-card p,
+html[data-theme="light"] .research-card p,
+html[data-theme="light"] .card p,
+html[data-theme="light"] .project p,
+html[data-theme="light"] .project li,
+html[data-theme="light"] .project strong,
+html[data-theme="light"] .choice p,
+html[data-theme="light"] article.article p,
+html[data-theme="light"] .meta,
+html[data-theme="light"] .case-top span,
+html[data-theme="light"] .footer a,
+html[data-theme="light"] .footer span,
+html[data-theme="light"] .footer small,
+html[data-theme="light"] footer .shell,
+html[data-theme="light"] .form-help,
+html[data-theme="light"] .modal-dialog label span,
+html[data-theme="light"] .availability,
+html[data-theme="light"] .blog-toolbar span:not(.live-dot),
+html[data-theme="light"] .github-toolbar span:not(.live-dot),
+html[data-theme="light"] .toolbar span,
+html[data-theme="light"] .blog-note,
+html[data-theme="light"] .blog-note a,
+html[data-theme="light"] .repo-note,
+html[data-theme="light"] .fit-item {
+  color:#475569!important;
+  -webkit-text-fill-color:#475569!important;
+}
+
+/* Accent text */
+html[data-theme="light"] .site-header .nav a.nav-cta,
+html[data-theme="light"] .contact-page-kicker,
+html[data-theme="light"] .contact-page-hero h1 em,
+html[data-theme="light"] .contact-page-number,
+html[data-theme="light"] .audience-kicker,
+html[data-theme="light"] .audience-card b,
+html[data-theme="light"] .modal-kicker,
+html[data-theme="light"] .modal-dialog h2 em,
+html[data-theme="light"] .collaboration-index,
+html[data-theme="light"] .collaboration-discipline,
+html[data-theme="light"] .collaboration-profile a {
+  color:#0b6e86!important;
+  -webkit-text-fill-color:#0b6e86!important;
+}
+
+html[data-theme="light"] .research-index {
+  color:#4052ad!important;
+  -webkit-text-fill-color:#4052ad!important;
+}
+
+/* Tags */
+html[data-theme="light"] .tag,
+html[data-theme="light"] .pill,
+html[data-theme="light"] .case-tags span,
+html[data-theme="light"] .expertise-tags span,
+html[data-theme="light"] .credential-tags span {
+  color:#334155!important;
+  -webkit-text-fill-color:#334155!important;
+  background:#e8eef5!important;
+  border-color:rgba(51,65,85,.2)!important;
+}
+
+html[data-theme="light"] .credential-id {
+  color:#334155!important;
+  -webkit-text-fill-color:#334155!important;
+}
+
+/* Buttons */
+html[data-theme="light"] .btn:not(.btn-primary):not(.primary):not(.modal-submit),
+html[data-theme="light"] .contact-page-secondary,
+html[data-theme="light"] .modal-close {
+  color:#172337!important;
+  -webkit-text-fill-color:#172337!important;
+  background:#ffffff!important;
+  border-color:rgba(51,65,85,.3)!important;
+}
+
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .btn.primary,
+html[data-theme="light"] .contact-page-primary,
+html[data-theme="light"] .modal-submit {
+  color:#07111c!important;
+  -webkit-text-fill-color:#07111c!important;
+  background:linear-gradient(110deg,#67e8f9,#9caaff)!important;
+}
+
+/* Dark on purpose: hero code card, architecture diagram, code blocks */
+html[data-theme="light"] .core-card,
+html[data-theme="light"] .architecture-art,
+html[data-theme="light"] .floating-chip {
+  --ink:#f4f7fb;
+  --muted:#aebdd0;
+  --soft:#9fb0c6;
+  --cyan:#67e8f9!important;
+  color:#dce6f2!important;
+}
+
+html[data-theme="light"] .architecture-art {
+  background:#0d1626!important;
+}
+
+html[data-theme="light"] .core-name,
+html[data-theme="light"] .arch-node,
+html[data-theme="light"] .floating-chip,
+html[data-theme="light"] .architecture-art .arch-bottom {
+  color:#f4f7fb!important;
+  -webkit-text-fill-color:#f4f7fb!important;
+}
+
+html[data-theme="light"] .code-window .muted,
+html[data-theme="light"] .core-card .core-top,
+html[data-theme="light"] .core-card .core-bottom {
+  color:#aebdd0!important;
+  -webkit-text-fill-color:#aebdd0!important;
+}
+
+html[data-theme="light"] body pre code {
+  color:#e2eaf4!important;
+  -webkit-text-fill-color:#e2eaf4!important;
+  background:transparent!important;
+}
+
+html[data-theme="light"] body :not(pre)>code:not(.credential-id) {
+  color:#172337!important;
+  -webkit-text-fill-color:#172337!important;
+  background:#e8eef5!important;
+}
