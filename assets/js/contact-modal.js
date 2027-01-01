@@ -126,6 +126,9 @@
 
     try {
       const formData = new FormData(form);
+      const selectedType = enquiryType?.value || "job";
+      const subject = (subjectInput?.value || "").trim();
+      formData.set("subject", (prefixes[selectedType] || prefixes.job) + subject);
       const phoneInput = document.getElementById("modal-phone");
       const countryCode = document.getElementById("phone-country")?.value || "+91";
       const enteredPhone = (phoneInput?.value || "").trim();
