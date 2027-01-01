@@ -158,3 +158,9 @@ body.modal-open{overflow:hidden}
   -webkit-text-fill-color:#07111c!important;
   text-shadow:none!important;
 }
+
+
+/* Keep the contact dialog above the sticky header and its close control reachable while scrolling. */
+#contactModal.contact-modal{z-index:2000!important;align-items:start!important;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:12px!important}
+#contactModal.contact-modal .modal-dialog{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0 auto!important}
+#contactModal.contact-modal .modal-dialog>button.modal-close{position:sticky!important;top:0!important;float:right!important;margin:0 0 -42px auto!important;z-index:30!important}
