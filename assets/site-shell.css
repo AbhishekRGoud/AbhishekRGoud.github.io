@@ -102,7 +102,7 @@ html[data-theme="light"] .site-header .theme-toggle{color:#34445b!important;bord
 html[data-theme="light"] .site-header .theme-toggle:hover{color:#087f9a!important;border-color:#0891b2!important;background:rgba(8,145,178,.09)!important}
 html[data-theme="light"] .site-header .theme-icon-sun{display:none}
 html[data-theme="light"] .site-header .theme-icon-moon{display:block}
-@media(max-width:760px){
+@media(max-width:1050px){
  .site-header .theme-toggle{margin-left:auto!important;width:36px!important;height:36px!important;flex-basis:36px!important}
  .site-header .menu-toggle{order:3!important}
 }
@@ -237,7 +237,7 @@ html[data-theme="light"] .cursor-aura{mix-blend-mode:multiply}
 .site-header .menu-toggle{flex:0 0 auto!important}
 html{scroll-padding-top:84px!important}
 main section[id],main [id].section,main [id].hero,main article[id]{scroll-margin-top:84px!important}
-@media (min-width:761px) and (max-width:1100px){
+@media (min-width:1051px) and (max-width:1100px){
   .site-header{padding-inline:18px!important}
   .site-header .header-inner{gap:10px!important}
   .site-header .brand{gap:8px!important}
@@ -248,7 +248,7 @@ main section[id],main [id].section,main [id].hero,main article[id]{scroll-margin
   .site-header .nav a.nav-cta{padding-inline:9px!important}
   .site-header .theme-toggle{margin-left:4px!important}
 }
-@media(max-width:760px){
+@media(max-width:1050px){
   .site-header{height:64px!important;min-height:64px!important;flex-basis:64px!important;padding:0 16px!important}
   .site-header .header-inner{gap:10px!important}
   .site-header .brand-mark{width:36px!important;height:36px!important;flex-basis:36px!important}
