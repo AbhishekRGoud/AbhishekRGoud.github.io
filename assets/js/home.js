@@ -22,6 +22,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   const contactSuccess=document.getElementById("contactSuccess");
   const submitButton=contactForm?.querySelector('button[type="submit"]');
   const formStartedAt=document.getElementById("contactFormStartedAt");
+  const enquiryType=document.getElementById("modal-enquiry-type");
+  const subjectInput=document.getElementById("modal-subject");
+  const enquiryPrefixes={job:"[Job role] ",freelance:"[Freelance project] ",team:"[Full team project] "};
+  const setEnquiryType=value=>{if(!enquiryType)return;enquiryType.value=Object.prototype.hasOwnProperty.call(enquiryPrefixes,value)?value:"job";if(subjectInput)subjectInput.maxLength=160-enquiryPrefixes[enquiryType.value].length;};
+  const requestedType=new URLSearchParams(window.location.search).get("type");
+  setEnquiryType(requestedType);
   const turnstileContainer=document.getElementById("portfolioTurnstile");
   const WORKER_CONTACT_URL="https://abhishek-portfolio-contact.abhigoudtesting.workers.dev/api/contact";
   let turnstileWidgetId=null;
@@ -40,7 +46,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   // the visitor opened the modal before the API became available.
   window.addEventListener("load",renderContactTurnstile);
   let previousFocus=null;
-  const openContact=()=>{if(!contactModal)return;previousFocus=document.activeElement;contactModal.classList.add("open");contactModal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");const dialog=contactModal.querySelector(".modal-dialog");if(dialog)dialog.scrollTop=0;if(formStartedAt)formStartedAt.value=String(Date.now());renderContactTurnstile();setTimeout(()=>document.getElementById("modal-name")?.focus({preventScroll:true}),120);};
+  const openContact=()=>{if(!contactModal)return;setEnquiryType(new URLSearchParams(window.location.search).get("type")||"job");previousFocus=document.activeElement;contactModal.classList.add("open");contactModal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");const dialog=contactModal.querySelector(".modal-dialog");if(dialog)dialog.scrollTop=0;if(formStartedAt)formStartedAt.value=String(Date.now());renderContactTurnstile();setTimeout(()=>document.getElementById("modal-name")?.focus({preventScroll:true}),120);};
   const closeContact=()=>{if(!contactModal)return;contactModal.classList.remove("open");contactModal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(previousFocus&&previousFocus.focus)previousFocus.focus();};
   document.querySelectorAll("[data-open-contact]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openContact();}));
   document.querySelectorAll("[data-close-contact]").forEach(el=>el.addEventListener("click",closeContact));
