@@ -270,3 +270,7 @@ html[data-theme="light"] .site-header .nav a.nav-cta{
   border-color:rgba(8,127,154,.35)!important;color:#087f9a!important;
 }
 html[data-theme="light"] .site-header .nav a.nav-cta:hover{background:rgba(8,127,154,.10)!important}
+
+/* Compact revised homepage hero typography */
+.hero-copy h1{font-size:clamp(2rem,3.15vw,3.05rem)!important;line-height:1.08!important;max-width:14ch!important;letter-spacing:-.045em!important}
+@media(min-width:761px) and (max-width:1050px){.hero-copy h1{font-size:clamp(2rem,3.1vw,2.65rem)!important;max-width:14ch!important}}
