@@ -5,6 +5,15 @@
   const form = document.getElementById("portfolioContactForm");
   const success = document.getElementById("contactSuccess");
   const formStartedAt = document.getElementById("contactFormStartedAt");
+  const enquiryType = document.getElementById("modal-enquiry-type");
+  const subjectInput = document.getElementById("modal-subject");
+  const prefixes = { job: "[Job role] ", freelance: "[Freelance project] ", team: "[Full team project] " };
+  const setType = (value) => {
+    const selected = Object.prototype.hasOwnProperty.call(prefixes, value) ? value : "job";
+    if (enquiryType) enquiryType.value = selected;
+    if (subjectInput) subjectInput.maxLength = 160 - prefixes[selected].length;
+  };
+  setType(new URLSearchParams(window.location.search).get("type"));
   const turnstileContainer = document.getElementById("portfolioTurnstile");
   const submitButton = form?.querySelector('button[type="submit"]');
   const WORKER_CONTACT_URL = "https://abhishek-portfolio-contact.abhigoudtesting.workers.dev/api/contact";
